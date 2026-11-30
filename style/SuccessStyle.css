@@ -1,0 +1,188 @@
+/*Couleurs*/
+:root {
+  --fond: #F2D0A9;     
+  --carte: #F1E3D3;     
+  --violet: #8E7DBE;    
+  --rose: #D88C9A;      
+  --texte: rgb(121, 94, 94);     
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0 auto;
+  font-family: "Quicksand", Arial, sans-serif;
+  font-size: 1.15rem;
+  color: var(--texte);
+  background-color: var(--fond);
+}
+.paw-trails {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.paw-trails img {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  opacity: 0.7;
+}
+
+/* Le contenu passe au-dessus des pattes */
+main {
+  position: relative;
+  z-index: 1;
+}
+
+/* Traînée 1 */
+.trail-one .paw-one   { top: 14%; left: 8%;  transform: rotate(-28deg); }
+.trail-one .paw-two   { top: 26%; left: 18%; transform: rotate(12deg); }
+.trail-one .paw-three { top: 38%; left: 8%;  transform: rotate(-22deg); }
+
+/* Traînée 2 */
+.trail-two .paw-one   { top: 44%; right: 7%;  transform: rotate(24deg); }
+.trail-two .paw-two   { top: 57%; right: 18%; transform: rotate(-12deg); }
+.trail-two .paw-three { top: 70%; right: 7%;  transform: rotate(20deg); }
+
+/* Traînée 3 */
+.trail-three .paw-one   { top: 74%; left: 30%; transform: rotate(-20deg); }
+.trail-three .paw-two   { top: 84%; left: 41%; transform: rotate(16deg); }
+.trail-three .paw-three { top: 94%; left: 30%; transform: rotate(-18deg); }
+
+/* Traînée 4 */
+.trail-four .paw-one   { top: 8%;  right: 29%; transform: rotate(18deg); }
+.trail-four .paw-two   { top: 20%; right: 40%; transform: rotate(-16deg); }
+.trail-four .paw-three { top: 32%; right: 29%; transform: rotate(22deg); }
+
+/* Pattes supplémentaires */
+.paw-trails .paw-extra {
+  width: 58px;
+  height: 58px;
+  opacity: 0.58;
+}
+
+.paw-extra.extra-one      { top: 5%;  left: 5%;   transform: rotate(31deg); }
+.paw-extra.extra-two      { top: 17%; left: 31%;  transform: rotate(-19deg); }
+.paw-extra.extra-three    { top: 9%;  left: 62%;  transform: rotate(42deg); }
+.paw-extra.extra-four     { top: 24%; right: 3%;  transform: rotate(-34deg); }
+.paw-extra.extra-five     { top: 35%; left: 13%;  transform: rotate(15deg); }
+.paw-extra.extra-six      { top: 49%; left: 3%;   transform: rotate(-27deg); }
+.paw-extra.extra-seven    { top: 59%; left: 24%;  transform: rotate(38deg); }
+.paw-extra.extra-eight    { top: 66%; right: 27%; transform: rotate(-11deg); }
+.paw-extra.extra-nine     { top: 78%; left: 7%;   transform: rotate(24deg); }
+.paw-extra.extra-ten      { top: 88%; right: 7%;  transform: rotate(-38deg); }
+.paw-extra.extra-eleven   { top: 52%; right: 4%;  transform: rotate(17deg); }
+.paw-extra.extra-twelve   { top: 42%; left: 39%;  transform: rotate(-26deg); }
+.paw-extra.extra-thirteen { top: 72%; left: 46%;  transform: rotate(29deg); }
+.paw-extra.extra-fourteen {
+  top: 19%;
+  right: 16%;
+  width: 105px;
+  height: 105px;
+  opacity: 0.48;
+  transform: rotate(8deg);
+}
+.paw-extra.extra-fifteen  { top: 93%; left: 23%;  transform: rotate(-42deg); }
+
+
+/* ===== Introduction ===== */
+.Intro {
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 1rem;
+  text-align: center;
+}
+
+.Intro h1 {
+  font-size: 2.5rem;
+}
+
+.Intro img {
+  height: 40pt;
+  margin: 0 -1.25rem -0.9rem;
+  
+}
+
+.cartes {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 62rem;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+
+.type img{
+  height: 20pt;
+  margin: 0 -1rem -0.3rem;
+
+}
+
+.carte {
+  padding: 1.25rem;
+  background-color: var(--carte);
+  border: 3px solid var(--violet);
+  border-radius: 20px;
+}
+
+.photos {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.photos img {
+  flex: 1;
+  width: 400px;
+  height: 500px;
+  object-fit: cover;
+  border-radius: 14px;
+  background-color: var(--fond);
+}
+
+.carte h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.6rem;
+}
+
+.badge {
+  display: inline-block;
+  margin: 0 0 0.75rem;
+  padding: 0.15rem 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  background-color: var(--violet);
+  border-radius: 15pt;
+}
+
+
+/* ===== Invitation + bouton ===== */
+.invite {
+  max-width: 34rem;
+  margin: 2.5rem auto;
+  padding: 0 1.25rem;
+  text-align: center;
+}
+
+.invite h2 {
+  font-size: 1.5rem;
+}
+
+.bouton {
+  display: inline-block;
+  font-weight: bold;
+  color: var(--texte);
+  background-color: var(--violet);
+  padding: 1rem 1rem;
+  border-radius: 20pt;
+  text-decoration: none;
+}
+
+.bouton:hover {
+  background-color: var(--rose);
+}
+
+
+

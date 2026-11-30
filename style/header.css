@@ -62,12 +62,17 @@
 }
 
 .redirect_button {
+    text-align: center;
     background-color: #99C1B9;
     border-style: none;
     color: #D88C9A;
     height: 4vh;
     font-size: 2vh;
     border-color: #D88C9A;
+    margin-left: 1vw;
+    margin-right: 1vw;
+    padding-top: 1vh;
+    padding-bottom: 1vh;
     padding-left: 1vw;
     padding-right: 1vw;
     font-family: "Baumans", sans-serif;
