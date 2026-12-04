@@ -58,6 +58,8 @@
     margin-left: auto;
     justify-content: flex-end;
     align-items: center;
+    padding-right: 2vw;
+    padding-left: 1vw;
 
 }
 
@@ -71,8 +73,8 @@
     border-color: #D88C9A;
     margin-left: 1vw;
     margin-right: 1vw;
-    padding-top: 1vh;
-    padding-bottom: 1vh;
+    padding-top: 0.5vh;
+    padding-bottom: 0.25vh;
     padding-left: 1vw;
     padding-right: 1vw;
     font-family: "Baumans", sans-serif;
@@ -82,10 +84,11 @@
     text-decoration: underline;
     position: relative;
     color:var(--main_backg_color);
-    border-radius: 2vh;
+    border-radius: 3vh;
     background-image: linear-gradient(to left, var(--main_backg_color), var(--border_color),var(--detail_color));
-    border-style: solid;
+    border-style: inset;
     border-color: var(--detail_color);
+    box-shadow: 0 0 12px var(--detail_color);
 }
 
 .redirect_button:hover::after {

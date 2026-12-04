@@ -1,10 +1,10 @@
 /*Couleurs*/
 :root {
-  --fond: #F2D0A9;     
-  --carte: #F1E3D3;     
-  --violet: #8E7DBE;    
-  --rose: #D88C9A;      
-  --texte: rgb(121, 94, 94);     
+  --fond: #F2D0A9;
+  --carte: #F1E3D3;
+  --violet: #8E7DBE;
+  --rose: #D88C9A;
+  --texte: rgb(121, 94, 94);
 }
 
 
@@ -14,6 +14,7 @@ body {
   font-size: 1.15rem;
   color: var(--texte);
   background-color: var(--fond);
+  margin-top: 16vh;
 }
 
 .paw-trails {
@@ -127,4 +128,8 @@ main {
 a {
   color: var(--rose);
   text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
 }

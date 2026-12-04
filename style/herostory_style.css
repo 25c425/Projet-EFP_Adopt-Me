@@ -111,3 +111,6 @@ body {
     background-color: var(--border_color);
     color: var(--main_backg_color);
 }
+a {
+    text-decoration: none;
+}
