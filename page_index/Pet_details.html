@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal - Adopt Me!</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            background: #F2D0A9;
+            color: #4a2632;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            align-items: center;
+            min-height: 120px;
+            padding: 12px clamp(16px, 4vw, 64px);
+            gap: clamp(12px, 2vw, 28px);
+            background-color: #99C1B9;
+            color: #fff;
+            box-shadow: 0 4px 14px rgb(46 28 24 / 18%);
+        }
+
+        .nav-title {
+            display: block;
+            width: min(440px, 42vw);
+            max-width: 100%;
+            height: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            justify-self: end;
+            gap: clamp(8px, 1.5vw, 24px);
+        }
+
+        .nav-links a,
+        .back-link {
+            padding: 10px 18px;
+            border-radius: 999px;
+            background-color: #8e7dbe;
+            color: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a:focus-visible,
+        .back-link:hover,
+        .back-link:focus-visible {
+            background-color: #7b69aa;
+            transform: translateY(-2px);
+        }
+
+        .detail-main {
+            position: relative;
+            flex: 1;
+            padding: clamp(28px, 5vw, 56px) 5%;
+        }
+
+        .detail-paws {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .detail-paws img {
+            position: absolute;
+            width: 58px;
+            height: 58px;
+            object-fit: contain;
+            opacity: 0.38;
+        }
+
+        .detail-paws img:nth-child(1) { top: 8%; left: 8%; transform: rotate(-25deg); }
+        .detail-paws img:nth-child(2) { top: 23%; right: 12%; transform: rotate(20deg); }
+        .detail-paws img:nth-child(3) { top: 48%; left: 4%; transform: rotate(18deg); }
+        .detail-paws img:nth-child(4) { top: 63%; right: 6%; transform: rotate(-28deg); }
+        .detail-paws img:nth-child(5) { top: 84%; left: 22%; transform: rotate(32deg); }
+        .detail-paws img:nth-child(6) { top: 90%; right: 25%; transform: rotate(-16deg); }
+
+        .back-link {
+            position: relative;
+            z-index: 1;
+            display: inline-block;
+            margin-bottom: 28px;
+            color: #fff;
+        }
+
+        .detail-content {
+            position: relative;
+            z-index: 1;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .detail-content:target {
+            display: flex;
+        }
+
+        .detail-heading {
+            text-align: center;
+        }
+
+        .detail-heading h1 {
+            margin: 0 0 6px;
+            font-size: clamp(1.7rem, 4vw, 2.4rem);
+        }
+
+        .detail-heading p {
+            margin: 0;
+            color: #795E5E;
+            font-weight: 700;
+        }
+
+        .detail-image-card,
+        .description-slot {
+            border: 2px solid #D88C9A;
+            border-radius: 24px;
+            background: rgb(241 227 211 / 94%);
+            box-shadow: 0 4px 14px rgb(46 28 24 / 14%);
+        }
+
+        .detail-image-card {
+            width: fit-content;
+            max-width: 100%;
+            margin: 0;
+            padding: clamp(14px, 2.4vw, 30px);
+        }
+
+        .detail-photo {
+            display: block;
+            width: auto;
+            height: min(78vh, 820px);
+            max-width: 100%;
+            border-radius: 14px;
+            object-fit: contain;
+        }
+
+        .description-slot {
+            width: min(720px, 100%);
+            padding: 20px clamp(18px, 4vw, 32px);
+        }
+
+        .description-slot h2 {
+            margin: 0 0 8px;
+            font-size: 1.2rem;
+        }
+
+        .description-slot p {
+            margin: 0;
+            line-height: 1.6;
+            white-space: pre-line;
+        }
+
+        .choose-pet {
+            position: relative;
+            z-index: 1;
+            padding: 20px;
+            border: 2px solid #D88C9A;
+            border-radius: 20px;
+            background: rgb(241 227 211 / 94%);
+            text-align: center;
+        }
+
+        .detail-main:not(:has(.detail-content:target)) .choose-pet {
+            display: block;
+        }
+
+        .choose-pet {
+            display: none;
+        }
+
+        .bottom-navbar {
+            width: 100%;
+            min-height: 120px;
+            margin-top: auto;
+        }
+
+        @media (max-width: 850px) {
+            .navbar {
+                gap: 10px 16px;
+                padding: 12px 5%;
+            }
+
+            .nav-title {
+                width: min(440px, 42vw);
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                gap: 10px 12px;
+            }
+
+            .detail-main {
+                padding: 28px 5%;
+            }
+
+            .detail-photo {
+                height: auto;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                padding: 14px 5%;
+            }
+
+            .nav-title {
+                width: min(360px, 90vw);
+            }
+
+            .nav-links {
+                justify-content: center;
+            }
+
+            .detail-paws img {
+                width: 43px;
+                height: 43px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" aria-label="Main navigation">
+        <img class="nav-title" src="../style/pics/Adopt Me! Final (1).png" alt="Adopt Me!">
+        <div class="nav-links">
+            <a href="Adopt_page.html#home">Accueil</a>
+            <a href="Adopt_page.html#contact">Contact</a>
+            <a href="Adopt_page.html#about">À propos</a>
+        </div>
+    </nav>
+    <main class="detail-main">
+        <div class="detail-paws" aria-hidden="true">
+            <img src="../style/pics/Paw.png" alt="">
+            <img src="../style/pics/Paw.png" alt="">
+            <img src="../style/pics/Paw.png" alt="">
+            <img src="../style/pics/Paw.png" alt="">
+            <img src="../style/pics/Paw.png" alt="">
+            <img src="../style/pics/Paw.png" alt="">
+        </div>
+        <a class="back-link" href="Adopt_page.html#home">← Retour aux animaux</a>
+        <p class="choose-pet">Choisissez un animal depuis la page d'adoption pour voir son profil.</p>
+        <section class="detail-content" id="milo">
+            <div class="detail-heading">
+                <h1>Milo</h1>
+                <p>Chien</p>
+            </div>
+            <figure class="detail-image-card">
+                <img class="detail-photo" src="../style/pics/pet-dog-01.webp" alt="Milo, Akita">
+            </figure>
+            <section class="description-slot" aria-labelledby="description-milo">
+                <h2 id="description-milo">Description</h2>
+                <p>Milo est un chien Akita mâle de 5 ans, fidèle et robuste. Il est connu pour son caractère calme et son attachement à sa famille.</p>
+            </section>
+        </section>
+        <section class="detail-content" id="ariel">
+            <div class="detail-heading">
+                <h1>Ariel</h1>
+                <p>Lapin</p>
+            </div>
+            <figure class="detail-image-card">
+                <img class="detail-photo" src="../style/pics/pet-bunny-01.webp" alt="Ariel, lapin">
+            </figure>
+            <section class="description-slot" aria-labelledby="description-ariel">
+                <h2 id="description-ariel">Description</h2>
+                <p>Ariel est une lapine de Vienne stérilisée de 1 an et 5 mois. Elle cherche une famille calme, attentive et bienveillante.</p>
+            </section>
+        </section>
+        <section class="detail-content" id="kitty">
+            <div class="detail-heading">
+                <h1>Kitty</h1>
+                <p>Chat</p>
+            </div>
+            <figure class="detail-image-card">
+                <img class="detail-photo" src="../style/pics/kitty1.webp" alt="Kitty, chatte domestique">
+            </figure>
+            <section class="description-slot" aria-labelledby="description-kitty">
+                <h2 id="description-kitty">Description</h2>
+                <p>Kitty est une chatte domestique douce, âgée d'un an, qui est prête à profiter d'un foyer aimant.</p>
+            </section>
+        </section>
+        <section class="detail-content" id="luna-dog">
+            <div class="detail-heading">
+                <h1>Luna</h1>
+                <p>Chien</p>
+            </div>
+            <figure class="detail-image-card">
+                <img class="detail-photo" src="../style/pics/pet-dog-02.webp" alt="Luna, croisée Pomeranian-Chihuahua">
+            </figure>
+            <section class="description-slot" aria-labelledby="description-luna-dog">
+                <h2 id="description-luna-dog">Description</h2>
+                <p>Luna est une petite chienne croisée Pomeranian-Chihuahua de 2 mois, vive et joueuse. Elle serait idéale pour une famille attentive.</p>
+            </section>
+        </section>
+        <section class="detail-content" id="belle">
+            <div class="detail-heading">
+                <h1>Belle</h1>
+                <p>Lapin</p>
+            </div>
+            <figure class="detail-image-card">
+                <img class="detail-photo" src="../style/pics/pet-bunny-02.webp" alt="Belle, lapin">
+            </figure>
+            <section class="description-slot" aria-labelledby="description-belle">
+                <h2 id="description-belle">Description</h2>
+                <p>Belle est une lapine de Vienne stérilisée de 1 an et 5 mois. Elle cherche un foyer sûr, calme et rempli de tendresse.</p>
+            </section>
+        </section>
+        <section class="detail-content" id="simba">
+            <div class="detail-heading">
+                <h1>Simba</h1>
+                <p>Chat</p>
+            </div>
+            <figure class="detail-image-card">
+                <img class="detail-photo" src="../style/pics/pet-cat-02.webp" alt="Simba, Maine Coon">
+            </figure>
+            <section class="description-slot" aria-labelledby="description-simba">
+                <h2 id="description-simba">Description</h2>
+                <p>Simba est un chat Maine Coon mâle de 8 mois, sociable et affectueux. Il aime observer et explorer.</p>
+            </section>
+        </section>
+        <section class="detail-content" id="coco">
+            <div class="detail-heading">
+                <h1>Coco</h1>
+                <p>Chien</p>
+            </div>
+            <figure class="detail-image-card">
+                <img class="detail-photo" src="../style/pics/pet-dog-03.webp" alt="Coco, croisée Chihuahua">
+            </figure>
+            <section class="description-slot" aria-labelledby="description-coco">
+                <h2 id="description-coco">Description</h2>
+                <p>Coco est une chienne croisée Chihuahua de 2 mois, vigilante et pleine d'énergie. Elle apprécie les activités avec sa famille.</p>
+            </section>
+        </section>
+        <section class="detail-content" id="clochette">
+            <div class="detail-heading">
+                <h1>Clochette</h1>
+                <p>Lapin</p>
+            </div>
+            <figure class="detail-image-card">
+                <img class="detail-photo" src="../style/pics/pet-bunny-03.webp" alt="Clochette, lapin">
+            </figure>
+            <section class="description-slot" aria-labelledby="description-clochette">
+                <h2 id="description-clochette">Description</h2>
+                <p>Clochette est une lapine naine stérilisée de 2 ans, très gentille et sociable. Elle s'entend bien avec Mochi et devra avoir un compagnon lapin.</p>
+            </section>
+        </section>
+        <section class="detail-content" id="oliver">
+            <div class="detail-heading">
+                <h1>Oliver</h1>
+                <p>Chat</p>
+            </div>
+            <figure class="detail-image-card">
+                <img class="detail-photo" src="../style/pics/pet-cat-03.webp" alt="Oliver, British Shorthair">
+            </figure>
+            <section class="description-slot" aria-labelledby="description-oliver">
+                <h2 id="description-oliver">Description</h2>
+                <p>Oliver est un chat British Shorthair mâle de 4 mois, calme et affectueux, apprécié pour son tempérament doux.</p>
+            </section>
+        </section>
+        <section class="detail-content" id="rosie">
+            <div class="detail-heading">
+                <h1>Rosie</h1>
+                <p>Chien</p>
+            </div>
+            <figure class="detail-image-card">
+                <img class="detail-photo" src="../style/pics/pet-dog-04.webp" alt="Rosie, teckel">
+            </figure>
+            <section class="description-slot" aria-labelledby="description-rosie">
+                <h2 id="description-rosie">Description</h2>
+                <p>Rosie est une jeune teckel de 3 mois, curieuse et courageuse. Elle aime suivre les odeurs et rester près de sa famille.</p>
+            </section>
+        </section>
+        <section class="detail-content" id="duchesse">
+            <div class="detail-heading">
+                <h1>Duchesse</h1>
+                <p>Lapin</p>
+            </div>
+            <figure class="detail-image-card">
+                <img class="detail-photo" src="../style/pics/pet-bunny-04.webp" alt="Duchesse, lapin">
+            </figure>
+            <section class="description-slot" aria-labelledby="description-duchesse">
+                <h2 id="description-duchesse">Description</h2>
+                <p>Duchesse est une lapine naine stérilisée de 2 ans et 2 mois. Encore stressée, elle cherche une famille douce, patiente et calme, avec un compagnon lapin.</p>
+            </section>
+        </section>
+        <section class="detail-content" id="nala">
+            <div class="detail-heading">
+                <h1>Nala</h1>
+                <p>Chat</p>
+            </div>
+            <figure class="detail-image-card">
+                <img class="detail-photo" src="../style/pics/pet-cat-04.webp" alt="Nala, Maine Coon">
+            </figure>
+            <section class="description-slot" aria-labelledby="description-nala">
+                <h2 id="description-nala">Description</h2>
+                <p>Nala est une chatonne Maine Coon de 3 mois, joueuse et curieuse. Elle aime découvrir son environnement et jouer avec sa famille.</p>
+            </section>
+        </section>
+        <section class="detail-content" id="fiona">
+            <div class="detail-heading">
+                <h1>Fiona</h1>
+                <p>Lapin</p>
+            </div>
+            <figure class="detail-image-card">
+                <img class="detail-photo" src="../style/pics/pet-bunny-05.webp" alt="Fiona, lapin">
+            </figure>
+            <section class="description-slot" aria-labelledby="description-fiona">
+                <h2 id="description-fiona">Description</h2>
+                <p>Fiona est une lapine de Vienne stérilisée de 1 an et 5 mois. Elle reprend confiance et recherche une famille aimante qui lui offrira une vie paisible.</p>
+            </section>
+        </section>
+        <section class="detail-content" id="charlie">
+            <div class="detail-heading">
+                <h1>Charlie</h1>
+                <p>Chien</p>
+            </div>
+            <figure class="detail-image-card">
+                <img class="detail-photo" src="../style/pics/pet-dog-05.webp" alt="Charlie, Golden Retriever">
+            </figure>
+            <section class="description-slot" aria-labelledby="description-charlie">
+                <h2 id="description-charlie">Description</h2>
+                <p>Charlie est un chiot Golden Retriever mâle de 3 mois, sociable et affectueux. Il aime jouer et apprendre auprès de sa famille.</p>
+            </section>
+        </section>
+        <section class="detail-content" id="luna-cat">
+            <div class="detail-heading">
+                <h1>Luna</h1>
+                <p>Chat</p>
+            </div>
+            <figure class="detail-image-card">
+                <img class="detail-photo" src="../style/pics/pet-cat-05.webp" alt="Luna, British Shorthair">
+            </figure>
+            <section class="description-slot" aria-labelledby="description-luna-cat">
+                <h2 id="description-luna-cat">Description</h2>
+                <p>Luna est une chatonne British Shorthair de 3 mois, douce et calme. Elle apprécie les jeux, les câlins et les moments tranquilles.</p>
+            </section>
+        </section>
+        <section class="detail-content" id="gary">
+            <div class="detail-heading">
+                <h1>Gary</h1>
+                <p>Lapin</p>
+            </div>
+            <figure class="detail-image-card">
+                <img class="detail-photo" src="../style/pics/pet-bunny-06.webp" alt="Gary, lapin">
+            </figure>
+            <section class="description-slot" aria-labelledby="description-gary">
+                <h2 id="description-gary">Description</h2>
+                <p>Gary est un lapin nain mâle castré de 1 an et 1 mois, curieux, espiègle et dynamique. Il aime explorer, s'amuser et vivre près d'un autre lapin.</p>
+            </section>
+        </section>
+        <section class="detail-content" id="rocky">
+            <div class="detail-heading">
+                <h1>Rocky</h1>
+                <p>Chien</p>
+            </div>
+            <figure class="detail-image-card">
+                <img class="detail-photo" src="../style/pics/pet-dog-06.webp" alt="Rocky, berger australien">
+            </figure>
+            <section class="description-slot" aria-labelledby="description-rocky">
+                <h2 id="description-rocky">Description</h2>
+                <p>Rocky est un jeune berger australien mâle de 2 mois, intelligent et actif. Il aime les jeux, l'apprentissage et les activités en extérieur.</p>
+            </section>
+        </section>
+        <section class="detail-content" id="bella">
+            <div class="detail-heading">
+                <h1>Bella</h1>
+                <p>Chat</p>
+            </div>
+            <figure class="detail-image-card">
+                <img class="detail-photo" src="../style/pics/pet-cat-06.webp" alt="Bella, Russian Blue">
+            </figure>
+            <section class="description-slot" aria-labelledby="description-bella">
+                <h2 id="description-bella">Description</h2>
+                <p>Bella est une chatonne Russian Blue de 4 mois, réservée mais affectueuse. Elle aime les jeux tranquilles et la routine familiale.</p>
+            </section>
+        </section>
+    </main>
+    <nav class="navbar bottom-navbar" aria-label="Footer navigation">
+        <p>Merci d'avoir visité notre site. Nous espérons que vous nous aiderez à trouver un foyer pour ces adorables animaux ! 💕❤️💖💕❤️💖💕❤️</p>
+    </nav>
+</body>
+</html>
