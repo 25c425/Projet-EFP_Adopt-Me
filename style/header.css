@@ -1,6 +1,6 @@
 .header {
     display: flex;
-    position: fixed;
+    position: sticky;
     padding: 0;
     margin: 0;
     background-color: #99C1B9;
@@ -14,6 +14,8 @@
     top: 0;
     left: 0;
     z-index: 2;
+    animation: shrink_header linear ;
+    animation-timeline: scroll(root block);
 }
 
 #left_header {
@@ -30,19 +32,17 @@
     align-content: center;
     justify-content: center;
     min-width: 140px;
+    animation: shrink_logo linear;
+    animation-timeline: scroll(root block);
 }
 
-#header_logo {
-    height: 75%;
-    padding: 0;
-    margin: 0;
-    display: block;
-}
+
+
+
 
 #header_sitename {
     height: 50%;
     display: block;
-    min-width: 260px;
 }
 
 #middle_header {
@@ -126,6 +126,11 @@
     border-width: 0.25vh;
     border-color: #D88C9A;
 }
+
+#whole_searchbar:hover {
+    border-style: outset;
+    box-shadow: 0 0 12p var(--border_color);
+}
 #searchbarr {
     position: absolute;
     border-style: none;
@@ -141,4 +146,16 @@
 
 #searchbarr:focus {
     outline: none;
+}
+
+@keyframes shrink_header {
+    to {
+        height: 8vh;
+    }
+}
+
+@keyframes shrink_logo {
+    to {
+        height: 8vh;
+    }
 }
