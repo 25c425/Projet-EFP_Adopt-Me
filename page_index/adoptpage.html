@@ -17,7 +17,7 @@
             background: #F2D0A9;
             color: #4a2632;
             font-family: Arial, sans-serif;
-                /* font-family: "Quicksand", sans-serif;  */ /* a garder pour apres */
+                /* font-family: "Quicksand", sans-serif;  */  /* a garder pour apres */
         }
 
         .navbar {
@@ -413,6 +413,58 @@
             margin: 64px auto 0;
         }
 
+        .pet-grid.catalog-page {
+            display: none;
+        }
+
+        #page-1,
+        #page-1:target,
+        .pet-catalog:not(:has(.catalog-page:target)) #page-1 {
+            display: flex;
+        }
+
+        #page-2:target {
+            display: flex;
+        }
+
+        .pet-catalog:has(#page-2:target) #page-1 {
+            display: none;
+        }
+
+        .catalog-pagination {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            margin: 64px auto 0;
+        }
+
+        .catalog-pagination a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 46px;
+            height: 46px;
+            border: 2px solid #D88C9A;
+            border-radius: 999px;
+            background: #fff;
+            color: #4a2632;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .catalog-pagination a:hover,
+        .catalog-pagination a:focus-visible,
+        .catalog-pagination a:target,
+        .pet-catalog:has(#page-1:target) .catalog-pagination a[href="#page-1"],
+        .pet-catalog:has(#page-2:target) .catalog-pagination a[href="#page-2"],
+        .pet-catalog:not(:has(.catalog-page:target)) .catalog-pagination a[href="#page-1"] {
+            background: #8e7dbe;
+            color: #fff;
+        }
+
         .pet-card {
             flex: 0 1 280px;
             min-width: 0;
@@ -700,7 +752,7 @@
             <img class="paw-extra extra-twenty-five" src="../style/pics/Paw.png" alt="">
         </div>
         <!-- ici on ajoute les "SRC" de chaque pet-photo image pour mettre la photo manuellement. Si on a besoin de ajouter plus de photos on peut simpleument copier coller la partie du code et remplacer juste l'image! -->
-        <section class="pet-grid" aria-label="Pets available for adoption">
+        <section class="pet-grid catalog-page" id="page-1" aria-label="Pets available for adoption - page 1">
             <div class="pet-card" data-species="dog" data-sex="male">
                 <a class="pet-image-link" href="Pet_details.html#milo" aria-label="Voir Milo en grand"><div class="pet-placeholder pet-dog"><img class="pet-frame" src="../style/pics/Doggy.png" alt=""><img class="pet-photo pet-photo-contain" src="../style/pics/pet-dog-01.webp" alt="Milo, Akita"></div></a>
                 <h3 class="pet-name"><img class="pet-species-icon" src="../style/pics/Doggy.png" alt="">Milo<img class="pet-species-icon" src="../style/pics/Doggy.png" alt=""></h3>
@@ -774,6 +826,92 @@
                 <h3 class="pet-name"><img class="pet-species-icon" src="../style/pics/Kitty.png" alt="">Bella<img class="pet-species-icon" src="../style/pics/Kitty.png" alt=""></h3>
             </div>
         </section>
+        <section class="pet-grid catalog-page" id="page-2" aria-label="Pets available for adoption - page 2">
+            <div class="pet-card" data-species="dog" data-sex="female">
+                <a class="pet-image-link" href="Pet_details.html#lily" aria-label="Voir Lily en grand"><div class="pet-placeholder pet-dog"><img class="pet-frame" src="../style/pics/Doggy.png" alt=""><img class="pet-photo pet-photo-contain" src="https://www.helpanimals.be/files/plugins/helpanimals/29680/29680_1.jpg" alt="Lily, croisée Springer Anglais"></div></a>
+                <h3 class="pet-name"><img class="pet-species-icon" src="../style/pics/Doggy.png" alt="">Lily<img class="pet-species-icon" src="../style/pics/Doggy.png" alt=""></h3>
+            </div>
+            <div class="pet-card" data-species="cat" data-sex="male">
+                <a class="pet-image-link" href="Pet_details.html#hugo" aria-label="Voir Hugo en grand"><div class="pet-placeholder pet-kitty"><img class="pet-frame" src="../style/pics/Kitty.png" alt=""><img class="pet-photo pet-photo-contain" src="https://www.helpanimals.be/files/plugins/helpanimals/29900/29900_1.jpg" alt="Hugo, chat européen"></div></a>
+                <h3 class="pet-name"><img class="pet-species-icon" src="../style/pics/Kitty.png" alt="">Hugo<img class="pet-species-icon" src="../style/pics/Kitty.png" alt=""></h3>
+            </div>
+            <div class="pet-card" data-species="cat" data-sex="female">
+                <a class="pet-image-link" href="Pet_details.html#pimbêche" aria-label="Voir Pimbêche en grand"><div class="pet-placeholder pet-kitty"><img class="pet-frame" src="../style/pics/Kitty.png" alt=""><img class="pet-photo pet-photo-contain" src="https://www.helpanimals.be/files/plugins/helpanimals/29827/29827_1.jpg" alt="Pimbêche, chatte européenne"></div></a>
+                <h3 class="pet-name"><img class="pet-species-icon" src="../style/pics/Kitty.png" alt="">Pimbêche<img class="pet-species-icon" src="../style/pics/Kitty.png" alt=""></h3>
+            </div>
+            <div class="pet-card" data-species="cat" data-sex="male">
+                <a class="pet-image-link" href="Pet_details.html#simba-help" aria-label="Voir Simba en grand"><div class="pet-placeholder pet-kitty"><img class="pet-frame" src="../style/pics/Kitty.png" alt=""><img class="pet-photo pet-photo-contain" src="https://www.helpanimals.be/files/plugins/helpanimals/29902/29902_1.jpg" alt="Simba, chat européen"></div></a>
+                <h3 class="pet-name"><img class="pet-species-icon" src="../style/pics/Kitty.png" alt="">Simba<img class="pet-species-icon" src="../style/pics/Kitty.png" alt=""></h3>
+            </div>
+            <div class="pet-card" data-species="dog" data-sex="female">
+                <a class="pet-image-link" href="Pet_details.html#occia" aria-label="Voir Occia en grand"><div class="pet-placeholder pet-dog"><img class="pet-frame" src="../style/pics/Doggy.png" alt=""><img class="pet-photo pet-photo-contain" src="https://www.helpanimals.be/files/plugins/helpanimals/29936/29936_1.jpg" alt="Occia, American Staffordshire Terrier"></div></a>
+                <h3 class="pet-name"><img class="pet-species-icon" src="../style/pics/Doggy.png" alt="">Occia<img class="pet-species-icon" src="../style/pics/Doggy.png" alt=""></h3>
+            </div>
+            <div class="pet-card" data-species="cat" data-sex="female">
+                <a class="pet-image-link" href="Pet_details.html#sia" aria-label="Voir Sia en grand"><div class="pet-placeholder pet-kitty"><img class="pet-frame" src="../style/pics/Kitty.png" alt=""><img class="pet-photo pet-photo-contain" src="https://www.helpanimals.be/files/plugins/helpanimals/29777/29777_1.jpg" alt="Sia, chatte européenne"></div></a>
+                <h3 class="pet-name"><img class="pet-species-icon" src="../style/pics/Kitty.png" alt="">Sia<img class="pet-species-icon" src="../style/pics/Kitty.png" alt=""></h3>
+            </div>
+            <div class="pet-card" data-species="cat" data-sex="female">
+                <a class="pet-image-link" href="Pet_details.html#chipie" aria-label="Voir Chipie en grand"><div class="pet-placeholder pet-kitty"><img class="pet-frame" src="../style/pics/Kitty.png" alt=""><img class="pet-photo pet-photo-contain" src="https://www.helpanimals.be/files/plugins/helpanimals/29686/29686_1.jpg" alt="Chipie, chatonne européenne"></div></a>
+                <h3 class="pet-name"><img class="pet-species-icon" src="../style/pics/Kitty.png" alt="">Chipie<img class="pet-species-icon" src="../style/pics/Kitty.png" alt=""></h3>
+            </div>
+            <div class="pet-card" data-species="cat" data-sex="female">
+                <a class="pet-image-link" href="Pet_details.html#petronille" aria-label="Voir Pétronille en grand"><div class="pet-placeholder pet-kitty"><img class="pet-frame" src="../style/pics/Kitty.png" alt=""><img class="pet-photo pet-photo-contain" src="https://www.helpanimals.be/files/plugins/helpanimals/29688/29688_1.jpg" alt="Pétronille, chatonne européenne"></div></a>
+                <h3 class="pet-name"><img class="pet-species-icon" src="../style/pics/Kitty.png" alt="">Pétronille<img class="pet-species-icon" src="../style/pics/Kitty.png" alt=""></h3>
+            </div>
+            <div class="pet-card" data-species="cat" data-sex="female">
+                <a class="pet-image-link" href="Pet_details.html#salem" aria-label="Voir Salem en grand"><div class="pet-placeholder pet-kitty"><img class="pet-frame" src="../style/pics/Kitty.png" alt=""><img class="pet-photo pet-photo-contain" src="https://www.helpanimals.be/files/plugins/helpanimals/29841/29841_1.jpg" alt="Salem, chatte européenne"></div></a>
+                <h3 class="pet-name"><img class="pet-species-icon" src="../style/pics/Kitty.png" alt="">Salem<img class="pet-species-icon" src="../style/pics/Kitty.png" alt=""></h3>
+            </div>
+            <div class="pet-card" data-species="dog" data-sex="male">
+                <a class="pet-image-link" href="Pet_details.html#black" aria-label="Voir Black en grand"><div class="pet-placeholder pet-dog"><img class="pet-frame" src="../style/pics/Doggy.png" alt=""><img class="pet-photo pet-photo-contain" src="https://www.helpanimals.be/files/plugins/helpanimals/29903/29903_1.jpg" alt="Black, Shar-Peï"></div></a>
+                <h3 class="pet-name"><img class="pet-species-icon" src="../style/pics/Doggy.png" alt="">Black<img class="pet-species-icon" src="../style/pics/Doggy.png" alt=""></h3>
+            </div>
+            <div class="pet-card" data-species="cat" data-sex="male">
+                <a class="pet-image-link" href="Pet_details.html#syam" aria-label="Voir Syam en grand"><div class="pet-placeholder pet-kitty"><img class="pet-frame" src="../style/pics/Kitty.png" alt=""><img class="pet-photo pet-photo-contain" src="https://www.helpanimals.be/files/plugins/helpanimals/29840/29840_1.jpg" alt="Syam, Siamois"></div></a>
+                <h3 class="pet-name"><img class="pet-species-icon" src="../style/pics/Kitty.png" alt="">Syam<img class="pet-species-icon" src="../style/pics/Kitty.png" alt=""></h3>
+            </div>
+            <div class="pet-card" data-species="cat" data-sex="female">
+                <a class="pet-image-link" href="Pet_details.html#shakti" aria-label="Voir Shakti en grand"><div class="pet-placeholder pet-kitty"><img class="pet-frame" src="../style/pics/Kitty.png" alt=""><img class="pet-photo pet-photo-contain" src="https://www.helpanimals.be/files/plugins/helpanimals/29264/29264_1.jpg" alt="Shakti, chatte européenne"></div></a>
+                <h3 class="pet-name"><img class="pet-species-icon" src="../style/pics/Kitty.png" alt="">Shakti<img class="pet-species-icon" src="../style/pics/Kitty.png" alt=""></h3>
+            </div>
+            <div class="pet-card" data-species="cat" data-sex="female">
+                <a class="pet-image-link" href="Pet_details.html#galopine" aria-label="Voir Galopine en grand"><div class="pet-placeholder pet-kitty"><img class="pet-frame" src="../style/pics/Kitty.png" alt=""><img class="pet-photo pet-photo-contain" src="https://www.helpanimals.be/files/plugins/helpanimals/29592/29592_1.jpg" alt="Galopine, chatte européenne"></div></a>
+                <h3 class="pet-name"><img class="pet-species-icon" src="../style/pics/Kitty.png" alt="">Galopine<img class="pet-species-icon" src="../style/pics/Kitty.png" alt=""></h3>
+            </div>
+            <div class="pet-card" data-species="dog" data-sex="male">
+                <a class="pet-image-link" href="Pet_details.html#drago" aria-label="Voir Drago en grand"><div class="pet-placeholder pet-dog"><img class="pet-frame" src="../style/pics/Doggy.png" alt=""><img class="pet-photo pet-photo-contain" src="https://www.helpanimals.be/files/plugins/helpanimals/28954/28954_1.jpg" alt="Drago, croisé Akita"></div></a>
+                <h3 class="pet-name"><img class="pet-species-icon" src="../style/pics/Doggy.png" alt="">Drago<img class="pet-species-icon" src="../style/pics/Doggy.png" alt=""></h3>
+            </div>
+            <div class="pet-card" data-species="bunny" data-sex="female">
+                <a class="pet-image-link" href="Pet_details.html#moka" aria-label="Voir Moka en grand"><div class="pet-placeholder pet-bunny"><img class="pet-frame" src="../style/pics/Bunny.png" alt=""><img class="pet-photo pet-photo-contain" src="https://www.helpanimals.be/files/plugins/helpanimals/29508/29508_1.jpg" alt="Moka, lapin domestique"></div></a>
+                <h3 class="pet-name"><img class="pet-species-icon" src="../style/pics/Bunny.png" alt="">Moka<img class="pet-species-icon" src="../style/pics/Bunny.png" alt=""></h3>
+            </div>
+            <div class="pet-card" data-species="dog" data-sex="male">
+                <a class="pet-image-link" href="Pet_details.html#bucky" aria-label="Voir Bucky en grand"><div class="pet-placeholder pet-dog"><img class="pet-frame" src="../style/pics/Doggy.png" alt=""><img class="pet-photo pet-photo-contain" src="https://www.helpanimals.be/files/plugins/helpanimals/29838/29838_1.jpg" alt="Bucky, croisé Jack Russell Terrier Teckel"></div></a>
+                <h3 class="pet-name"><img class="pet-species-icon" src="../style/pics/Doggy.png" alt="">Bucky<img class="pet-species-icon" src="../style/pics/Doggy.png" alt=""></h3>
+            </div>
+            <div class="pet-card" data-species="cat" data-sex="female">
+                <a class="pet-image-link" href="Pet_details.html#molly" aria-label="Voir Molly en grand"><div class="pet-placeholder pet-kitty"><img class="pet-frame" src="../style/pics/Kitty.png" alt=""><img class="pet-photo pet-photo-contain" src="https://www.helpanimals.be/files/plugins/helpanimals/29745/29745_1.jpg" alt="Molly, chatte européenne"></div></a>
+                <h3 class="pet-name"><img class="pet-species-icon" src="../style/pics/Kitty.png" alt="">Molly<img class="pet-species-icon" src="../style/pics/Kitty.png" alt=""></h3>
+            </div>
+            <div class="pet-card" data-species="cat" data-sex="female">
+                <a class="pet-image-link" href="Pet_details.html#elaia" aria-label="Voir Elaia en grand"><div class="pet-placeholder pet-kitty"><img class="pet-frame" src="../style/pics/Kitty.png" alt=""><img class="pet-photo pet-photo-contain" src="https://www.helpanimals.be/files/plugins/helpanimals/28508/28508_1.jpg" alt="Elaia, chatonne européenne"></div></a>
+                <h3 class="pet-name"><img class="pet-species-icon" src="../style/pics/Kitty.png" alt="">Elaia<img class="pet-species-icon" src="../style/pics/Kitty.png" alt=""></h3>
+            </div>
+            <div class="pet-card" data-species="cat" data-sex="male">
+                <a class="pet-image-link" href="Pet_details.html#flamme" aria-label="Voir Flamme en grand"><div class="pet-placeholder pet-kitty"><img class="pet-frame" src="../style/pics/Kitty.png" alt=""><img class="pet-photo pet-photo-contain" src="https://www.helpanimals.be/files/plugins/helpanimals/29695/29695_1.jpg" alt="Flamme, chat européen"></div></a>
+                <h3 class="pet-name"><img class="pet-species-icon" src="../style/pics/Kitty.png" alt="">Flamme<img class="pet-species-icon" src="../style/pics/Kitty.png" alt=""></h3>
+            </div>
+            <div class="pet-card" data-species="cat" data-sex="female">
+                <a class="pet-image-link" href="Pet_details.html#juliette" aria-label="Voir Juliette en grand"><div class="pet-placeholder pet-kitty"><img class="pet-frame" src="../style/pics/Kitty.png" alt=""><img class="pet-photo pet-photo-contain" src="https://www.helpanimals.be/files/plugins/helpanimals/29596/29596_1.jpg" alt="Juliette, chatte européenne"></div></a>
+                <h3 class="pet-name"><img class="pet-species-icon" src="../style/pics/Kitty.png" alt="">Juliette<img class="pet-species-icon" src="../style/pics/Kitty.png" alt=""></h3>
+            </div>
+        </section>
+        <nav class="catalog-pagination" aria-label="Pages du catalogue">
+            <a href="#page-1" aria-label="Afficher la page 1">1</a>
+            <a href="#page-2" aria-label="Afficher la page 2">2</a>
+        </nav>
     </main>
     <nav class="navbar bottom-navbar" aria-label="Footer navigation">
         <p>Merci d'avoir visité notre site. Nous espérons que vous nous aiderez à trouver un foyer pour ces adorables animaux ! 💕❤️💖💕❤️💖💕❤️</p>
