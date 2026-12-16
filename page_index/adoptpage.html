@@ -30,7 +30,7 @@
             --border_color: #D88C9A;
             --detail_color: #8E7DBE;
         }
-        /* Definit les couleurs utilisees par la navigation. */
+        /* Definit les couleurs utiliser par la navigation. */
 
         .header {
             display: flex;
@@ -48,6 +48,7 @@
             border-bottom: 0.5vh solid #D88C9A;
             animation: shrink_header linear both;
             animation-timeline: scroll(root block);
+            animation-range: 0px 120px;
         }
         /* Place la navigation en haut et la reduit pendant le defilement. */
 
@@ -55,6 +56,7 @@
             display: flex;
             width: 35%;
             min-width: 420px;
+            height: 100%;
             align-items: center;
             justify-content: center;
         }
@@ -66,15 +68,14 @@
             min-width: 140px;
             align-items: center;
             justify-content: center;
-            animation: shrink_logo linear both;
-            animation-timeline: scroll(root block);
         }
         /* Centre le logo et l adapte au defilement. */
 
         #header_sitename {
             display: block;
-            height: 50%;
-            min-width: 260px;
+            height: 75%;
+            width: auto;
+            min-width: 0;
             max-width: 100%;
             object-fit: contain;
         }
@@ -172,35 +173,39 @@
 
         #searchbarr {
             position: absolute;
-            top: 1.5vh;
-            left: 1vw;
+            top: 50%;
+            left: 12px;
+            right: 48px;
             z-index: 2;
-            width: calc(100% - 60px);
+            width: auto;
+            height: calc(100% - 4px);
+            padding: 0;
             border: 0;
             outline: none;
-            background-color: #8E7DBE;
+            background: transparent;
             color: #F1E3D3;
             font-family: "Baumans", sans-serif;
-            font-size: 2vh;
+            font-size: clamp(12px, 1.3vw, 16px);
+            transform: translateY(-50%);
         }
-        /* Place le texte dans le champ de recherche. */
 
         #searchbarr::placeholder {
             color: #F1E3D3;
             opacity: 0.8;
         }
-        /* Rend le texte indicatif visible. */
 
         #search_icon {
             position: absolute;
-            top: 1vh;
-            right: clamp(4px, 2vw, 48px);
-            z-index: 0;
-            height: 4vh;
-            opacity: 0.5;
+            top: 50%;
+            right: 12px;
+            z-index: 3;
+            width: 28px;
+            height: 28px;
+            object-fit: contain;
+            opacity: 0.8;
+            transform: translateY(-50%);
             pointer-events: none;
         }
-        /* Place l icone de recherche dans le champ. */
 
         @keyframes shrink_header {
             to {
@@ -208,13 +213,6 @@
             }
         }
         /* Reduit la hauteur de la navigation. */
-
-        @keyframes shrink_logo {
-            to {
-                height: 8vh;
-            }
-        }
-        /* Reduit la zone du logo pendant le defilement. */
 
         @media (max-width: 1300px) {
             #left_header {
@@ -239,15 +237,20 @@
             #right_header {
                 width: 38%;
                 min-width: 0;
+                flex-wrap: wrap;
+                align-content: center;
+                gap: 4px;
                 padding: 0 0.5vw;
             }
 
             .redirect_button {
+                height: auto;
                 margin-right: 0.25vw;
                 margin-left: 0.25vw;
                 padding-right: 0.4vw;
                 padding-left: 0.4vw;
                 font-size: clamp(11px, 1.5vw, 16px);
+                line-height: 1.2;
             }
         }
         /* Ajuste les largeurs sur les ecrans moyens. */
@@ -287,22 +290,19 @@
             }
 
             #whole_searchbar {
+                width: 100%;
                 height: 38px;
             }
 
             #searchbarr {
-                top: 50%;
-                left: 12px;
-                width: calc(100% - 54px);
-                transform: translateY(-50%);
+                right: 48px;
                 font-size: 14px;
             }
 
             #search_icon {
-                top: 50%;
                 right: 12px;
+                width: 24px;
                 height: 24px;
-                transform: translateY(-50%);
             }
 
             #right_header {
@@ -318,8 +318,8 @@
             .redirect_button {
                 height: auto;
                 margin: 0;
-                padding: 6px;
-                font-size: 12px;
+                padding: clamp(4px, 1.2vw, 8px);
+                font-size: clamp(10px, 3vw, 13px);
             }
         }
         /* Empile les elements de navigation sur petit ecran. */
@@ -381,10 +381,22 @@
         }
         /* Regle l espace et le positionnement de la zone principale. */
 
+        .petcatalog {
+            border-left: 0.5vh solid #D88C9A;
+            border-right: 0.5vh solid #D88C9A;
+        }
+
         .bottomnavbar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
             width: 100%;
-            min-height: 120px;
+            min-height: 16vh;
             margin-top: auto;
+            padding: 18px 5%;
+            background-color: #D88C9A;
+            color: #F2D0A9;
+            text-align: center;
         }
         /* Dimensionne la barre de bas de page. */
 
