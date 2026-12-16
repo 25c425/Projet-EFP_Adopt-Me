@@ -1104,31 +1104,11 @@
         <nav id="right_header" aria-label="Navigation principale">
             <a class="redirect_button" href="homepage.html">Accueil<img class="navpaw" src="../style/logos/Paw.png" alt=""></a>
             <a class="redirect_button" href="#page1">Animaux<img class="navpaw" src="../style/logos/Paw.png" alt=""></a>
-            <a class="redirect_button" href="benev.html">Volontariat<img class="navpaw" src="../style/logos/Paw.png" alt=""></a>
+            <a class="redirect_button" href="benev.html">Bénévolat<img class="navpaw" src="../style/logos/Paw.png" alt=""></a>
             <a class="redirect_button" href="Success.html">Success Stories<img class="navpaw" src="../style/logos/Paw.png" alt=""></a>
         </nav>
     </header> <!-- Navigation: logo, recherche et liens principaux. -->
     <main id="home" class="petcatalog">
-        <section class="petfilters" aria-labelledby="filtertitle">
-            <h2 id="filtertitle">Filtrer les animaux</h2>
-            <div class="filteroptions">
-                <form class="speciesfilter">
-                    <fieldset class="filtergroup">
-                        <legend>Animal</legend>
-                        <button class="speciesall" type="reset" aria-label="Afficher tous les animaux">Tous</button>
-                        <label class="speciesoption"><input class="speciesinput" id="speciescat" type="checkbox" aria-label="Chats"><img src="../style/pics/Kitty.png" alt=""></label>
-                        <label class="speciesoption"><input class="speciesinput" id="speciesbunny" type="checkbox" aria-label="Lapins"><img src="../style/pics/Bunny.png" alt=""></label>
-                        <label class="speciesoption"><input class="speciesinput" id="speciesdog" type="checkbox" aria-label="Chiens"><img src="../style/pics/Doggy.png" alt=""></label>
-                    </fieldset>
-                </form>
-                <fieldset class="filtergroup">
-                    <legend>Sexe</legend>
-                    <label><input id="sexall" type="radio" name="sex" value="all" checked> Tous</label>
-                    <label><input id="sexfemale" type="radio" name="sex" value="female"> Femelles</label>
-                    <label><input id="sexmale" type="radio" name="sex" value="male"> Mâles</label>
-                </fieldset>
-            </div>
-        </section> <!-- Filtres: propose le tri par espece et par sexe. -->
         <div class="pawtrails" aria-hidden="true">
             <div class="trailone">
                 <img class="pawone" src="../style/pics/Paw.png" alt="">
@@ -1186,6 +1166,26 @@
             <img class="pawextra extratwentyfour" src="../style/pics/Paw.png" alt="">
             <img class="pawextra extratwentyfive" src="../style/pics/Paw.png" alt="">
         </div>
+        <section class="petfilters" aria-labelledby="filtertitle">
+            <h2 id="filtertitle">Filtrer les animaux</h2>
+            <div class="filteroptions">
+                <form class="speciesfilter">
+                    <fieldset class="filtergroup">
+                        <legend>Animal</legend>
+                        <button class="speciesall" type="reset" aria-label="Afficher tous les animaux">Tous</button>
+                        <label class="speciesoption"><input class="speciesinput" id="speciescat" type="checkbox" aria-label="Chats"><img src="../style/pics/Kitty.png" alt=""></label>
+                        <label class="speciesoption"><input class="speciesinput" id="speciesbunny" type="checkbox" aria-label="Lapins"><img src="../style/pics/Bunny.png" alt=""></label>
+                        <label class="speciesoption"><input class="speciesinput" id="speciesdog" type="checkbox" aria-label="Chiens"><img src="../style/pics/Doggy.png" alt=""></label>
+                    </fieldset>
+                </form>
+                <fieldset class="filtergroup">
+                    <legend>Sexe</legend>
+                    <label><input id="sexall" type="radio" name="sex" value="all" checked> Tous</label>
+                    <label><input id="sexfemale" type="radio" name="sex" value="female"> Femelles</label>
+                    <label><input id="sexmale" type="radio" name="sex" value="male"> Mâles</label>
+                </fieldset>
+            </div>
+        </section> <!-- Filtres: propose le tri par espece et par sexe. -->
         <!-- ici on ajoute les "SRC" de chaque petphoto image pour mettre la photo manuellement. Si on a besoin de ajouter plus de photos on peut simpleument copier coller la partie du code et remplacer juste l'image! -->
         <section class="petgrid catalogpage" id="page1" aria-label="Pets available for adoption - page 1">
             <div class="petcard" data-species="dog" data-sex="male">
