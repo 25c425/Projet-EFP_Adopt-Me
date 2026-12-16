@@ -481,7 +481,7 @@ main {
   }
 
   .SuccessPhotos img {
-    height: 400px;              /* ta valeur d'origine */
+    height: 400px;             
   }
 
   .SuccessBadge {
@@ -544,14 +544,13 @@ main {
   border-top: 3px solid var(--rose);
 }
 
-/* Contenu centré, le fond reste sur toute la largeur */
 .footerCarte {
   max-width: 70rem;
   margin: 0 auto;
   padding: 2.5rem 1rem 2rem;
 }
 
-/* Mobile : 2 colonnes */
+
 .footerContenu {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -603,14 +602,12 @@ main {
   color: var(--texte);
 }
 
-/* Partenaires sur 2 colonnes */
+
 .footerPartenaire ul {
   columns: 2;
   column-gap: 1.5rem;
 }
 
-
-/* Boutons de la colonne contact */
 .footerBouton {
   display: block;
   margin-bottom: 0.6rem;
@@ -629,8 +626,6 @@ main {
   color: var(--carte);
 }
 
-
-/* Bandeau du bas : sur toute la largeur */
 .Copyright {
   padding: 1rem 1rem;
   font-size: 0.8rem;
