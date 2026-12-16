@@ -629,7 +629,7 @@ main {
 .Copyright {
   padding: 1rem 1rem;
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: bold;
   text-align: center;
   border-top: 2px solid var(--texte);
   color: var(--texte);
