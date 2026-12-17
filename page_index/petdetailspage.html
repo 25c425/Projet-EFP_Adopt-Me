@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal - Adopt Me!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baumans&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            background: #F2D0A9;
+            color: #4a2632;
+            font-family: "Baumans", sans-serif;
+        }
+
+        .header {
+            display: flex;
+            position: sticky;
+            top: 0;
+            left: 0;
+            z-index: 20;
+            width: 100%;
+            height: 16vh;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+            justify-content: center;
+            background-color: #99C1B9;
+            border-bottom: 0.5vh solid #D88C9A;
+            animation: shrink_header linear both;
+            animation-timeline: scroll(root block);
+            animation-range: 0px 120px;
+        }
+
+        #left_header {
+            display: flex;
+            width: 35%;
+            min-width: 420px;
+            height: 100%;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .imgdiv_header {
+            display: flex;
+            height: 100%;
+            min-width: 140px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #header_sitename {
+            display: block;
+            height: 75%;
+            width: auto;
+            min-width: 0;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+        #middle_header {
+            display: flex;
+            width: 25%;
+            min-width: 360px;
+            align-items: center;
+        }
+
+        #right_header {
+            display: flex;
+            width: clamp(250px, 35%, 600px);
+            margin-left: auto;
+            padding-right: 2vw;
+            padding-left: 1vw;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .redirect_button {
+            position: relative;
+            height: 4vh;
+            margin-right: 1vw;
+            margin-left: 1vw;
+            padding: 0.5vh 1vw 0.25vh;
+            border: 0;
+            background-color: #99C1B9;
+            color: #623947;
+            font-family: "Baumans", sans-serif;
+            font-size: 2vh;
+            font-weight: 700;
+            text-align: center;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .redirect_button:hover,
+        .redirect_button:focus-visible {
+            border: 2px inset #8E7DBE;
+            border-radius: 3vh;
+            background-image: linear-gradient(to left, #F2D0A9, #D88C9A, #8E7DBE);
+            box-shadow: 0 0 12px #8E7DBE;
+            color: #F2D0A9;
+            text-decoration: underline;
+        }
+
+        .navpaw {
+            position: absolute;
+            top: -1vh;
+            right: -8px;
+            z-index: 3;
+            display: none;
+            width: 3vw;
+            height: 3vh;
+            object-fit: cover;
+            pointer-events: none;
+        }
+
+        .redirect_button:hover .navpaw,
+        .redirect_button:focus-visible .navpaw {
+            display: block;
+        }
+
+        #whole_searchbar {
+            position: relative;
+            width: clamp(200px, calc(200px + 16vw), 360px);
+            height: 6vh;
+            align-content: center;
+            border: 0.25vh solid #D88C9A;
+            border-radius: 4vh;
+            background-color: #8E7DBE;
+        }
+
+        #whole_searchbar:hover {
+            border-style: outset;
+            box-shadow: 0 0 12px #D88C9A;
+        }
+
+        #whole_searchbar:focus-within {
+            outline: 2px solid #623947;
+            outline-offset: 3px;
+        }
+
+        #searchbarr {
+            position: absolute;
+            top: 50%;
+            left: 12px;
+            right: 48px;
+            z-index: 2;
+            width: auto;
+            height: calc(100% - 4px);
+            padding: 0;
+            border: 0;
+            outline: none;
+            background: transparent;
+            color: #F1E3D3;
+            font-family: "Baumans", sans-serif;
+            font-size: clamp(12px, 1.3vw, 16px);
+            transform: translateY(-50%);
+        }
+
+        #searchbarr::placeholder {
+            color: #F1E3D3;
+            opacity: 0.8;
+        }
+
+        #search_icon {
+            position: absolute;
+            top: 50%;
+            right: 16px;
+            z-index: 3;
+            width: 28px;
+            height: 28px;
+            object-fit: contain;
+            opacity: 0.8;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        @keyframes shrink_header {
+            to {
+                height: 8vh;
+            }
+        }
+
+        .navbar {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            align-items: center;
+            min-height: 120px;
+            padding: 12px clamp(16px, 4vw, 64px);
+            gap: clamp(12px, 2vw, 28px);
+            background-color: #99C1B9;
+            color: #fff;
+            box-shadow: 0 4px 14px rgb(46 28 24 / 18%);
+        }
+
+        .nav-title {
+            display: block;
+            width: min(440px, 42vw);
+            max-width: 100%;
+            height: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            justify-self: end;
+            gap: clamp(8px, 1.5vw, 24px);
+        }
+
+        .nav-links a,
+        .back-link {
+            padding: 10px 18px;
+            border-radius: 999px;
+            background-color: #8e7dbe;
+            color: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a:focus-visible,
+        .back-link:hover,
+        .back-link:focus-visible {
+            background-color: #7b69aa;
+            transform: translateY(-2px);
+        }
+
+        .detail-main {
+            position: relative;
+            flex: 1;
+            padding: clamp(28px, 5vw, 56px) 5%;
+            border-left: 0.5vh solid #D88C9A;
+            border-right: 0.5vh solid #D88C9A;
+        }
+
+        .detail-paws {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .detail-paws img {
+            position: absolute;
+            width: 58px;
+            height: 58px;
+            object-fit: contain;
+            opacity: 0.38;
+        }
+
+        .detail-paws img:nth-child(1) { top: 8%; left: 8%; transform: rotate(-25deg); }
+        .detail-paws img:nth-child(2) { top: 23%; right: 12%; transform: rotate(20deg); }
+        .detail-paws img:nth-child(3) { top: 48%; left: 4%; transform: rotate(18deg); }
+        .detail-paws img:nth-child(4) { top: 63%; right: 6%; transform: rotate(-28deg); }
+        .detail-paws img:nth-child(5) { top: 84%; left: 22%; transform: rotate(32deg); }
+        .detail-paws img:nth-child(6) { top: 90%; right: 25%; transform: rotate(-16deg); }
+
+        .back-link {
+            position: relative;
+            z-index: 1;
+            display: inline-block;
+            margin-bottom: 28px;
+            color: #fff;
+        }
+
+        .detail-content {
+            position: relative;
+            z-index: 1;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .detail-content:target {
+            display: flex;
+        }
+
+        .detail-heading {
+            text-align: center;
+        }
+
+        .detail-heading h1 {
+            margin: 0 0 6px;
+            font-size: clamp(1.7rem, 4vw, 2.4rem);
+        }
+
+        .detail-heading p {
+            margin: 0;
+            color: #795E5E;
+            font-weight: 700;
+        }
+
+        .detail-image-card,
+        .description-slot {
+            border: 2px solid #D88C9A;
+            border-radius: 24px;
+            background: rgb(241 227 211 / 94%);
+            box-shadow: 0 4px 14px rgb(46 28 24 / 14%);
+        }
+
+        .detail-image-card {
+            width: fit-content;
+            max-width: 100%;
+            margin: 0;
+            padding: clamp(14px, 2.4vw, 30px);
+        }
+
+        .detail-photo {
+            display: block;
+            width: auto;
+            height: min(78vh, 820px);
+            max-width: 100%;
+            border-radius: 14px;
+            object-fit: contain;
+        }
+
+        .description-slot {
+            width: min(720px, 100%);
+            padding: 20px clamp(18px, 4vw, 32px);
+        }
+
+        .detail-source {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-bottom: 12px;
+            color: #795E5E;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .detail-source a {
+            display: inline-flex;
+        }
+
+        .detail-source img {
+            display: block;
+            width: 52px;
+            height: 52px;
+            object-fit: contain;
+        }
+
+        .description-slot h2 {
+            margin: 0 0 8px;
+            font-size: 1.2rem;
+        }
+
+        .description-slot p {
+            margin: 0;
+            line-height: 1.6;
+            white-space: pre-line;
+        }
+
+        .choose-pet {
+            position: relative;
+            z-index: 1;
+            padding: 20px;
+            border: 2px solid #D88C9A;
+            border-radius: 20px;
+            background: rgb(241 227 211 / 94%);
+            text-align: center;
+        }
+
+        .detail-main:not(:has(.detail-content:target)) .choose-pet {
+            display: block;
+        }
+
+        .choose-pet {
+            display: none;
+        }
+
+        .bottom-navbar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            min-height: 16vh;
+            margin-top: auto;
+            padding: 18px 5%;
+            background-color: #D88C9A;
+            color: #F2D0A9;
+            text-align: center;
+        }
+
+        @media (max-width: 1300px) {
+            #left_header {
+                width: 31%;
+                min-width: 0;
+            }
+
+            .imgdiv_header,
+            #header_sitename {
+                min-width: 0;
+            }
+
+            #middle_header {
+                width: 31%;
+                min-width: 0;
+            }
+
+            #whole_searchbar {
+                width: 100%;
+            }
+
+            #right_header {
+                width: 38%;
+                min-width: 0;
+                flex-wrap: wrap;
+                align-content: center;
+                gap: 4px;
+                padding: 0 0.5vw;
+            }
+
+            .redirect_button {
+                height: auto;
+                margin-right: 0.25vw;
+                margin-left: 0.25vw;
+                padding-right: 0.4vw;
+                padding-left: 0.4vw;
+                font-size: clamp(11px, 1.5vw, 16px);
+                line-height: 1.2;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .header {
+                height: auto;
+                min-height: 0;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                gap: 8px;
+                padding: 8px 12px;
+                border-bottom-width: 3px;
+                animation: none;
+            }
+
+            #left_header {
+                width: 40%;
+                height: 44px;
+                flex: 1 1 40%;
+            }
+
+            .imgdiv_header {
+                height: 100%;
+                animation: none;
+            }
+
+            #header_sitename {
+                width: auto;
+                height: 100%;
+            }
+
+            #middle_header {
+                order: 3;
+                width: 100%;
+                height: 38px;
+            }
+
+            #whole_searchbar {
+                height: 38px;
+            }
+
+            #searchbarr {
+                right: 48px;
+                transform: translateY(-50%);
+                font-size: 14px;
+            }
+
+            #search_icon {
+                top: 50%;
+                right: 12px;
+                width: 24px;
+                height: 24px;
+                transform: translateY(-50%);
+            }
+
+            #right_header {
+                width: 60%;
+                flex: 1 1 55%;
+                flex-wrap: wrap;
+                justify-content: flex-end;
+                gap: 4px;
+                margin-left: 0;
+                padding: 0;
+            }
+
+            .redirect_button {
+                height: auto;
+                margin: 0;
+                padding: clamp(4px, 1.2vw, 8px);
+                font-size: clamp(10px, 3vw, 13px);
+            }
+        }
+
+        @media (max-width: 850px) {
+            .navbar {
+                gap: 10px 16px;
+                padding: 12px 5%;
+            }
+
+            .nav-title {
+                width: min(440px, 42vw);
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                gap: 10px 12px;
+            }
+
+            .detail-main {
+                padding: 28px 5%;
+            }
+
+            .detail-photo {
+                height: auto;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                padding: 14px 5%;
+            }
+
+            .nav-title {
+                width: min(360px, 90vw);
+            }
+
+            .nav-links {
+                justify-content: center;
+            }
+
+            .detail-paws img {
+                width: 43px;
+                height: 43px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div id="left_header">
+            <a class="imgdiv_header" href="homepage.html" aria-label="Retour a l accueil">
+                <img id="header_sitename" src="../style/logos/Adopt Me! Final.png" alt="Adopt Me!">
+            </a>
+        </div>
+        <div id="middle_header">
+            <div id="whole_searchbar" role="search">
+                <input id="searchbarr" type="search" aria-label="Rechercher un animal" placeholder="Recherchez un animal">
+                <img id="search_icon" src="../style/icons/loupe.png" alt="">
+            </div>
+        </div>
+        <nav id="right_header" aria-label="Navigation principale">
+            <a class="redirect_button" href="homepage.html">Accueil<img class="navpaw" src="../style/logos/Paw.png" alt=""></a>
+            <a class="redirect_button" href="adoptpage.html#page1">Animaux<img class="navpaw" src="../style/logos/Paw.png" alt=""></a>
+            <a class="redirect_button" href="benev.html">Bénévolat<img class="navpaw" src="../style/logos/Paw.png" alt=""></a>
+            <a class="redirect_button" href="Success.html">Success Stories<img class="navpaw" src="../style/logos/Paw.png" alt=""></a>
+        </nav>
+    </header>
+    <main class="detail-main">
+        <div class="detail-paws" aria-hidden="true">
+            <img src="../style/pics/Paw.png" alt="">
+            <img src="../style/pics/Paw.png" alt="">
+            <img src="../style/pics/Paw.png" alt="">
+            <img src="../style/pics/Paw.png" alt="">
+            <img src="../style/pics/Paw.png" alt="">
+            <img src="../style/pics/Paw.png" alt="">
+        </div>
+        <a class="back-link" href="adoptpage.html#home">← Retour aux animaux</a>
+        <p class="choose-pet">Choisissez un animal depuis la page d'adoption pour voir son profil.</p>
+        <section class="detail-content" id="milo">
+            <div class="detail-heading">
+                <h1>Milo</h1>
+                <p>Chien</p>
+            </div>
+            <figure class="detail-image-card">
+                <img class="detail-photo" src="../style/pics/pet-dog-01.webp" alt="Milo, Akita">
+            </figure>
+            <section class="description-slot" aria-labelledby="description-milo">
+                <div class="detail-source">
+                    <span>Source : PetzLover</span>
+                    <a href="https://www.petzlover.com/" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site de PetzLover">
+                        <img src="../style/pics/petzloverlogo.png" alt="Logo PetzLover">
+                    </a>
+                </div>
+                <h2 id="description-milo">Description</h2>
+                <p>Milo est un chien Akita mâle de 5 ans, fidèle et robuste. Il est connu pour son caractère calme et son attachement à sa famille.</p>
+            </section>
+        </section>
+        <section class="detail-content" id="ariel">
+            <div class="detail-heading">
+                <h1>Ariel</h1>
+                <p>Lapin</p>
+            </div>
+            <figure class="detail-image-card">
+                <img class="detail-photo" src="../style/pics/pet-bunny-01.webp" alt="Ariel, lapin">
+            </figure>
+            <section class="description-slot" aria-labelledby="description-ariel">
+                <div class="detail-source">
+                    <span>Source : Animaux en Peril</span>
+                    <a href="https://animauxenperil.be/NosAnimaux/FicheAnimal?id=41e80cb1-d1d3-45bb-0890-08dee3161bd2" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site de Animaux en Peril">
+                        <img src="../style/pics/animauxenperillogo.jpg" alt="Logo Animaux en Peril">
+                    </a>
+                </div>
+                <h2 id="description-ariel">Description</h2>
+                <p>Ariel est une lapine de Vienne stérilisée de 1 an et 5 mois. Elle cherche une famille calme, attentive et bienveillante.</p>
+            </section>
+        </section>
+        <section class="detail-content" id="kitty">
+            <div class="detail-heading">
+                <h1>Kitty</h1>
+                <p>Chat</p>
+            </div>
+            <figure class="detail-image-card">
+                <img class="detail-photo" src="../style/pics/kitty1.webp" alt="Kitty, chatte domestique">
+            </figure>
+            <section class="description-slot" aria-labelledby="description-kitty">
+                <div class="detail-source"><span>Deja adoptee</span></div>
+                <h2 id="description-kitty">Description</h2>
+                <p>Kitty est une chatte domestique douce, et elle a deja ete adoptee.</p>
+            </section>
+        </section>
+        <section class="detail-content" id="luna-dog">
+            <div class="detail-heading">
+                <h1>Luna</h1>
+                <p>Chien</p>
+            </div>
+            <figure class="detail-image-card">
+                <img class="detail-photo" src="../style/pics/pet-dog-02.webp" alt="Luna, croisée Pomeranian-Chihuahua">
+            </figure>
+            <section class="description-slot" aria-labelledby="description-luna-dog">
+                <div class="detail-source">
+                    <span>Source : PetzLover</span>
+                    <a href="https://www.petzlover.com/" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site de PetzLover">
+                        <img src="../style/pics/petzloverlogo.png" alt="Logo PetzLover">
+                    </a>
+                </div>
+                <h2 id="description-luna-dog">Description</h2>
+                <p>Luna est une petite chienne croisée Pomeranian-Chihuahua de 2 mois, vive et joueuse. Elle serait idéale pour une famille attentive.</p>
+            </section>
+        </section>
+        <section class="detail-content" id="belle">
+            <div class="detail-heading">
+                <h1>Belle</h1>
+                <p>Lapin</p>
+            </div>
+            <figure class="detail-image-card">
+                <img class="detail-photo" src="../style/pics/pet-bunny-02.webp" alt="Belle, lapin">
+            </figure>
+            <section class="description-slot" aria-labelledby="description-belle">
+                <div class="detail-source">
+                    <span>Source : Animaux en Peril</span>
+                    <a href="https://animauxenperil.be/NosAnimaux/FicheAnimal?id=f7903bdb-fecf-4c99-0891-08dee3161bd2" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site de Animaux en Peril">
+                        <img src="../style/pics/animauxenperillogo.jpg" alt="Logo Animaux en Peril">
+                    </a>
+                </div>
+                <h2 id="description-belle">Description</h2>
+                <p>Belle est une lapine de Vienne stérilisée de 1 an et 5 mois. Elle cherche un foyer sûr, calme et rempli de tendresse.</p>
+            </section>
+        </section>
+        <section class="detail-content" id="simba">
+            <div class="detail-heading">
+                <h1>Simba</h1>
+                <p>Chat</p>
+            </div>
+            <figure class="detail-image-card">
+                <img class="detail-photo" src="../style/pics/pet-cat-02.webp" alt="Simba, Maine Coon">
+            </figure>
+            <section class="description-slot" aria-labelledby="description-simba">
+                <div class="detail-source">
+                    <span>Source : PetzLover</span>
+                    <a href="https://www.petzlover.com/" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site de PetzLover">
+                        <img src="../style/pics/petzloverlogo.png" alt="Logo PetzLover">
+                    </a>
+                </div>
+                <h2 id="description-simba">Description</h2>
+                <p>Simba est un chat Maine Coon mâle de 8 mois, sociable et affectueux. Il aime observer et explorer.</p>
+            </section>
+        </section>
+        <section class="detail-content" id="coco">
+            <div class="detail-heading">
+                <h1>Coco</h1>
+                <p>Chien</p>
+            </div>
+            <figure class="detail-image-card">
+                <img class="detail-photo" src="../style/pics/pet-dog-03.webp" alt="Coco, croisée Chihuahua">
+            </figure>
+            <section class="description-slot" aria-labelledby="description-coco">
+                <div class="detail-source">
+                    <span>Source : PetzLover</span>
+                    <a href="https://www.petzlover.com/" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site de PetzLover">
+                        <img src="../style/pics/petzloverlogo.png" alt="Logo PetzLover">
+                    </a>
+                </div>
+                <h2 id="description-coco">Description</h2>
+                <p>Coco est une chienne croisée Chihuahua de 2 mois, vigilante et pleine d'énergie. Elle apprécie les activités avec sa famille.</p>
+            </section>
+        </section>
+        <section class="detail-content" id="clochette">
+            <div class="detail-heading">
+                <h1>Clochette</h1>
+                <p>Lapin</p>
+            </div>
+            <figure class="detail-image-card">
+                <img class="detail-photo" src="../style/pics/pet-bunny-03.webp" alt="Clochette, lapin">
+            </figure>
+            <section class="description-slot" aria-labelledby="description-clochette">
+                <div class="detail-source">
+                    <span>Source : Animaux en Peril</span>
+                    <a href="https://animauxenperil.be/NosAnimaux/FicheAnimal?id=206169db-8e94-41e3-4634-08df2cf71736" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site de Animaux en Peril">
+                        <img src="../style/pics/animauxenperillogo.jpg" alt="Logo Animaux en Peril">
+                    </a>
+                </div>
+                <h2 id="description-clochette">Description</h2>
+                <p>Clochette est une lapine naine stérilisée de 2 ans, très gentille et sociable. Elle s'entend bien avec Mochi et devra avoir un compagnon lapin.</p>
+            </section>
+        </section>
+        <section class="detail-content" id="oliver">
+            <div class="detail-heading">
+                <h1>Oliver</h1>
+                <p>Chat</p>
+            </div>
+            <figure class="detail-image-card">
+                <img class="detail-photo" src="../style/pics/pet-cat-03.webp" alt="Oliver, British Shorthair">
+            </figure>
+            <section class="description-slot" aria-labelledby="description-oliver">
+                <div class="detail-source">
+                    <span>Source : PetzLover</span>
+                    <a href="https://www.petzlover.com/" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site de PetzLover">
+                        <img src="../style/pics/petzloverlogo.png" alt="Logo PetzLover">
+                    </a>
+                </div>
+                <h2 id="description-oliver">Description</h2>
+                <p>Oliver est un chat British Shorthair mâle de 4 mois, calme et affectueux, apprécié pour son tempérament doux.</p>
+            </section>
+        </section>
+        <section class="detail-content" id="rosie">
+            <div class="detail-heading">
+                <h1>Rosie</h1>
+                <p>Chien</p>
+            </div>
+            <figure class="detail-image-card">
+                <img class="detail-photo" src="../style/pics/pet-dog-04.webp" alt="Rosie, teckel">
+            </figure>
+            <section class="description-slot" aria-labelledby="description-rosie">
+                <div class="detail-source">
+                    <span>Source : PetzLover</span>
+                    <a href="https://www.petzlover.com/" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site de PetzLover">
+                        <img src="../style/pics/petzloverlogo.png" alt="Logo PetzLover">
+                    </a>
+                </div>
+                <h2 id="description-rosie">Description</h2>
+                <p>Rosie est une jeune teckel de 3 mois, curieuse et courageuse. Elle aime suivre les odeurs et rester près de sa famille.</p>
+            </section>
+        </section>
+        <section class="detail-content" id="duchesse">
+            <div class="detail-heading">
+                <h1>Duchesse</h1>
+                <p>Lapin</p>
+            </div>
+            <figure class="detail-image-card">
+                <img class="detail-photo" src="../style/pics/pet-bunny-04.webp" alt="Duchesse, lapin">
+            </figure>
+            <section class="description-slot" aria-labelledby="description-duchesse">
+                <div class="detail-source">
+                    <span>Source : Animaux en Peril</span>
+                    <a href="https://animauxenperil.be/NosAnimaux/FicheAnimal?id=101c2572-c13e-42de-4636-08df2cf71736" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site de Animaux en Peril">
+                        <img src="../style/pics/animauxenperillogo.jpg" alt="Logo Animaux en Peril">
+                    </a>
+                </div>
+                <h2 id="description-duchesse">Description</h2>
+                <p>Duchesse est une lapine naine stérilisée de 2 ans et 2 mois. Encore stressée, elle cherche une famille douce, patiente et calme, avec un compagnon lapin.</p>
+            </section>
+        </section>
+        <section class="detail-content" id="nala">
+            <div class="detail-heading">
+                <h1>Nala</h1>
+                <p>Chat</p>
+            </div>
+            <figure class="detail-image-card">
+                <img class="detail-photo" src="../style/pics/pet-cat-04.webp" alt="Nala, Maine Coon">
+            </figure>
+            <section class="description-slot" aria-labelledby="description-nala">
+                <div class="detail-source">
+                    <span>Source : PetzLover</span>
+                    <a href="https://cdn.petzlover.com/petzlover/gallery/img/l/maine-coon-2816772.jpeg.webp" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site de PetzLover">
+                        <img src="../style/pics/petzloverlogo.png" alt="Logo PetzLover">
+                    </a>
+                </div>
+                <h2 id="description-nala">Description</h2>
+                <p>Nala est une chatonne Maine Coon de 3 mois, joueuse et curieuse. Elle aime découvrir son environnement et jouer avec sa famille.</p>
+            </section>
+        </section>
+        <section class="detail-content" id="fiona">
+            <div class="detail-heading">
+                <h1>Fiona</h1>
+                <p>Lapin</p>
+            </div>
+            <figure class="detail-image-card">
+                <img class="detail-photo" src="../style/pics/pet-bunny-05.webp" alt="Fiona, lapin">
+            </figure>
+            <section class="description-slot" aria-labelledby="description-fiona">
+                <div class="detail-source">
+                    <span>Source : Animaux en Peril</span>
+                    <a href="https://animauxenperil.be/NosAnimaux/FicheAnimal?id=a60a121f-8cb7-457b-088c-08dee3161bd2" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site de Animaux en Peril">
+                        <img src="../style/pics/animauxenperillogo.jpg" alt="Logo Animaux en Peril">
+                    </a>
+                </div>
+                <h2 id="description-fiona">Description</h2>
+                <p>Fiona est une lapine de Vienne stérilisée de 1 an et 5 mois. Elle reprend confiance et recherche une famille aimante qui lui offrira une vie paisible.</p>
+            </section>
+        </section>
+        <section class="detail-content" id="charlie">
+            <div class="detail-heading">
+                <h1>Charlie</h1>
+                <p>Chien</p>
+            </div>
+            <figure class="detail-image-card">
+                <img class="detail-photo" src="../style/pics/pet-dog-05.webp" alt="Charlie, Golden Retriever">
+            </figure>
+            <section class="description-slot" aria-labelledby="description-charlie">
+                <div class="detail-source">
+                    <span>Source : PetzLover</span>
+                    <a href="https://cdn.petzlover.com/petzlover/gallery/img/l/golden-retriever-2803147.jpg.webp" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site de PetzLover">
+                        <img src="../style/pics/petzloverlogo.png" alt="Logo PetzLover">
+                    </a>
+                </div>
+                <h2 id="description-charlie">Description</h2>
+                <p>Charlie est un chiot Golden Retriever mâle de 3 mois, sociable et affectueux. Il aime jouer et apprendre auprès de sa famille.</p>
+            </section>
+        </section>
+        <section class="detail-content" id="luna-cat">
+            <div class="detail-heading">
+                <h1>Luna</h1>
+                <p>Chat</p>
+            </div>
+            <figure class="detail-image-card">
+                <img class="detail-photo" src="../style/pics/pet-cat-05.webp" alt="Luna, British Shorthair">
+            </figure>
+            <section class="description-slot" aria-labelledby="description-luna-cat">
+                <div class="detail-source">
+                    <span>Source : PetzLover</span>
+                    <a href="https://cdn.petzlover.com/petzlover/gallery/img/l/british-shorthair-2723940.jpg.webp" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site de PetzLover">
+                        <img src="../style/pics/petzloverlogo.png" alt="Logo PetzLover">
+                    </a>
+                </div>
+                <h2 id="description-luna-cat">Description</h2>
+                <p>Luna est une chatonne British Shorthair de 3 mois, douce et calme. Elle apprécie les jeux, les câlins et les moments tranquilles.</p>
+            </section>
+        </section>
+        <section class="detail-content" id="gary">
+            <div class="detail-heading">
+                <h1>Gary</h1>
+                <p>Lapin</p>
+            </div>
+            <figure class="detail-image-card">
+                <img class="detail-photo" src="../style/pics/pet-bunny-06.webp" alt="Gary, lapin">
+            </figure>
+            <section class="description-slot" aria-labelledby="description-gary">
+                <div class="detail-source">
+                    <span>Source : Animaux en Peril</span>
+                    <a href="https://animauxenperil.be/NosAnimaux/FicheAnimal?id=7897670e-8f39-414b-0893-08dee3161bd2" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site de Animaux en Peril">
+                        <img src="../style/pics/animauxenperillogo.jpg" alt="Logo Animaux en Peril">
+                    </a>
+                </div>
+                <h2 id="description-gary">Description</h2>
+                <p>Gary est un lapin nain mâle castré de 1 an et 1 mois, curieux, espiègle et dynamique. Il aime explorer, s'amuser et vivre près d'un autre lapin.</p>
+            </section>
+        </section>
+        <section class="detail-content" id="rocky">
+            <div class="detail-heading">
+                <h1>Rocky</h1>
+                <p>Chien</p>
+            </div>
+            <figure class="detail-image-card">
+                <img class="detail-photo" src="../style/pics/pet-dog-06.webp" alt="Rocky, berger australien">
+            </figure>
+            <section class="description-slot" aria-labelledby="description-rocky">
+                <div class="detail-source">
+                    <span>Source : PetzLover</span>
+                    <a href="https://www.petzlover.com/" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site de PetzLover">
+                        <img src="../style/pics/petzloverlogo.png" alt="Logo PetzLover">
+                    </a>
+                </div>
+                <h2 id="description-rocky">Description</h2>
+                <p>Rocky est un jeune berger australien mâle de 2 mois, intelligent et actif. Il aime les jeux, l'apprentissage et les activités en extérieur.</p>
+            </section>
+        </section>
+        <section class="detail-content" id="bella">
+            <div class="detail-heading">
+                <h1>Bella</h1>
+                <p>Chat</p>
+            </div>
+            <figure class="detail-image-card">
+                <img class="detail-photo" src="../style/pics/pet-cat-06.webp" alt="Bella, Russian Blue">
+            </figure>
+            <section class="description-slot" aria-labelledby="description-bella">
+                <div class="detail-source">
+                    <span>Source : PetzLover</span>
+                    <a href="https://cdn.petzlover.com/petzlover/gallery/img/l/russian-blue-kitten-888337.jpg.webp" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site de PetzLover">
+                        <img src="../style/pics/petzloverlogo.png" alt="Logo PetzLover">
+                    </a>
+                </div>
+                <h2 id="description-bella">Description</h2>
+                <p>Bella est une chatonne Russian Blue de 4 mois, réservée mais affectueuse. Elle aime les jeux tranquilles et la routine familiale.</p>
+            </section>
+        </section>
+        <section class="detail-content" id="lily">
+            <div class="detail-heading"><h1>Lily</h1><p>Chienne</p></div>
+            <figure class="detail-image-card"><img class="detail-photo" src="https://www.helpanimals.be/files/plugins/helpanimals/29680/29680_1.jpg" alt="Lily, croisée Springer Anglais"></figure>
+            <section class="description-slot" aria-labelledby="description-lily">
+                <div class="detail-source">
+                    <span>Source : Help Animals</span>
+                    <a href="https://www.helpanimals.be/adopter-un-animal/animaux-a-adopter.htm?lng=fr" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site de Help Animals">
+                        <img src="../style/pics/logoHelp.png" alt="Logo Help Animals">
+                    </a>
+                </div><h2 id="description-lily">Description</h2><p>Lily est une chienne croisée Springer Anglais âgée de 3 ans. Calme et attentive, elle recherche une famille prête à lui offrir des promenades régulières et beaucoup d'affection.</p></section>
+        </section>
+        <section class="detail-content" id="hugo">
+            <div class="detail-heading"><h1>Hugo</h1><p>Chat</p></div>
+            <figure class="detail-image-card"><img class="detail-photo" src="https://www.helpanimals.be/files/plugins/helpanimals/29900/29900_1.jpg" alt="Hugo, chat européen"></figure>
+            <section class="description-slot" aria-labelledby="description-hugo">
+                <div class="detail-source">
+                    <span>Source : Help Animals</span>
+                    <a href="https://www.helpanimals.be/adopter-un-animal/animaux-a-adopter.htm?lng=fr" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site de Help Animals">
+                        <img src="../style/pics/logoHelp.png" alt="Logo Help Animals">
+                    </a>
+                </div><h2 id="description-hugo">Description</h2><p>Hugo est un chat européen mâle de 3 ans, sociable et curieux. Il apprécie les lieux tranquilles et les moments de compagnie.</p></section>
+        </section>
+        <section class="detail-content" id="pimbêche">
+            <div class="detail-heading"><h1>Pimbêche</h1><p>Chat</p></div>
+            <figure class="detail-image-card"><img class="detail-photo" src="https://www.helpanimals.be/files/plugins/helpanimals/29827/29827_1.jpg" alt="Pimbêche, chatte européenne"></figure>
+            <section class="description-slot" aria-labelledby="description-pimbêche">
+                <div class="detail-source">
+                    <span>Source : Help Animals</span>
+                    <a href="https://www.helpanimals.be/adopter-un-animal/animaux-a-adopter.htm?lng=fr" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site de Help Animals">
+                        <img src="../style/pics/logoHelp.png" alt="Logo Help Animals">
+                    </a>
+                </div><h2 id="description-pimbêche">Description</h2><p>Pimbêche est une chatte européenne de 14 ans. Avec son caractère indépendant et son expérience, elle cherche un foyer calme où elle pourra profiter de ses journées en toute tranquillité.</p></section>
+        </section>
+        <section class="detail-content" id="simba-help">
+            <div class="detail-heading"><h1>Simba</h1><p>Chat</p></div>
+            <figure class="detail-image-card"><img class="detail-photo" src="https://www.helpanimals.be/files/plugins/helpanimals/29902/29902_1.jpg" alt="Simba, chat européen"></figure>
+            <section class="description-slot" aria-labelledby="description-simba-help">
+                <div class="detail-source">
+                    <span>Source : Help Animals</span>
+                    <a href="https://www.helpanimals.be/adopter-un-animal/animaux-a-adopter.htm?lng=fr" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site de Help Animals">
+                        <img src="../style/pics/logoHelp.png" alt="Logo Help Animals">
+                    </a>
+                </div><h2 id="description-simba-help">Description</h2><p>Simba est un chat européen mâle de 5 ans. Il est posé, observateur et aime partager des moments calmes avec ses humains.</p></section>
+        </section>
+        <section class="detail-content" id="occia">
+            <div class="detail-heading"><h1>Occia</h1><p>Chienne</p></div>
+            <figure class="detail-image-card"><img class="detail-photo" src="https://www.helpanimals.be/files/plugins/helpanimals/29936/29936_1.jpg" alt="Occia, American Staffordshire Terrier"></figure>
+            <section class="description-slot" aria-labelledby="description-occia">
+                <div class="detail-source">
+                    <span>Source : Help Animals</span>
+                    <a href="https://www.helpanimals.be/adopter-un-animal/animaux-a-adopter.htm?lng=fr" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site de Help Animals">
+                        <img src="../style/pics/logoHelp.png" alt="Logo Help Animals">
+                    </a>
+                </div><h2 id="description-occia">Description</h2><p>Occia est une chienne American Staffordshire Terrier âgée de 11 ans. Fidèle et affectueuse, elle cherche une famille expérimentée qui lui offrira stabilité et tendresse.</p></section>
+        </section>
+        <section class="detail-content" id="sia">
+            <div class="detail-heading"><h1>Sia</h1><p>Chat</p></div>
+            <figure class="detail-image-card"><img class="detail-photo" src="https://www.helpanimals.be/files/plugins/helpanimals/29777/29777_1.jpg" alt="Sia, chatte européenne"></figure>
+            <section class="description-slot" aria-labelledby="description-sia">
+                <div class="detail-source">
+                    <span>Source : Help Animals</span>
+                    <a href="https://www.helpanimals.be/adopter-un-animal/animaux-a-adopter.htm?lng=fr" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site de Help Animals">
+                        <img src="../style/pics/logoHelp.png" alt="Logo Help Animals">
+                    </a>
+                </div><h2 id="description-sia">Description</h2><p>Sia est une chatte européenne de 9 ans. Elle apprécie les environnements paisibles et les contacts doux avec une famille qui respecte son rythme.</p></section>
+        </section>
+        <section class="detail-content" id="chipie">
+            <div class="detail-heading"><h1>Chipie</h1><p>Chat</p></div>
+            <figure class="detail-image-card"><img class="detail-photo" src="https://www.helpanimals.be/files/plugins/helpanimals/29686/29686_1.jpg" alt="Chipie, chatonne européenne"></figure>
+            <section class="description-slot" aria-labelledby="description-chipie">
+                <div class="detail-source">
+                    <span>Source : Help Animals</span>
+                    <a href="https://www.helpanimals.be/adopter-un-animal/animaux-a-adopter.htm?lng=fr" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site de Help Animals">
+                        <img src="../style/pics/logoHelp.png" alt="Logo Help Animals">
+                    </a>
+                </div><h2 id="description-chipie">Description</h2><p>Chipie est une chatonne européenne de 7 mois. Vive, joueuse et pleine de curiosité, elle aura besoin d'un foyer qui stimulera son apprentissage.</p></section>
+        </section>
+        <section class="detail-content" id="petronille">
+            <div class="detail-heading"><h1>Pétronille</h1><p>Chat</p></div>
+            <figure class="detail-image-card"><img class="detail-photo" src="https://www.helpanimals.be/files/plugins/helpanimals/29688/29688_1.jpg" alt="Pétronille, chatonne européenne"></figure>
+            <section class="description-slot" aria-labelledby="description-petronille">
+                <div class="detail-source">
+                    <span>Source : Help Animals</span>
+                    <a href="https://www.helpanimals.be/adopter-un-animal/animaux-a-adopter.htm?lng=fr" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site de Help Animals">
+                        <img src="../style/pics/logoHelp.png" alt="Logo Help Animals">
+                    </a>
+                </div><h2 id="description-petronille">Description</h2><p>Pétronille est une chatonne européenne de 7 mois. Elle aime explorer son environnement et trouver des personnes avec lesquelles jouer et se blottir.</p></section>
+        </section>
+        <section class="detail-content" id="salem">
+            <div class="detail-heading"><h1>Salem</h1><p>Chat</p></div>
+            <figure class="detail-image-card"><img class="detail-photo" src="https://www.helpanimals.be/files/plugins/helpanimals/29841/29841_1.jpg" alt="Salem, chatte européenne"></figure>
+            <section class="description-slot" aria-labelledby="description-salem">
+                <div class="detail-source">
+                    <span>Source : Help Animals</span>
+                    <a href="https://www.helpanimals.be/adopter-un-animal/animaux-a-adopter.htm?lng=fr" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site de Help Animals">
+                        <img src="../style/pics/logoHelp.png" alt="Logo Help Animals">
+                    </a>
+                </div><h2 id="description-salem">Description</h2><p>Salem est une chatte européenne de 5 ans, douce et attentive. Elle cherche une famille calme pour profiter de ses moments de tendresse.</p></section>
+        </section>
+        <section class="detail-content" id="black">
+            <div class="detail-heading"><h1>Black</h1><p>Chien</p></div>
+            <figure class="detail-image-card"><img class="detail-photo" src="https://www.helpanimals.be/files/plugins/helpanimals/29903/29903_1.jpg" alt="Black, Shar-Peï"></figure>
+            <section class="description-slot" aria-labelledby="description-black">
+                <div class="detail-source">
+                    <span>Source : Help Animals</span>
+                    <a href="https://www.helpanimals.be/adopter-un-animal/animaux-a-adopter.htm?lng=fr" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site de Help Animals">
+                        <img src="../style/pics/logoHelp.png" alt="Logo Help Animals">
+                    </a>
+                </div><h2 id="description-black">Description</h2><p>Black est un chien Shar-Peï mâle de 5 ans. Loyal et posé, il recherche une famille expérimentée qui saura respecter son besoin de confiance.</p></section>
+        </section>
+        <section class="detail-content" id="syam">
+            <div class="detail-heading"><h1>Syam</h1><p>Chat</p></div>
+            <figure class="detail-image-card"><img class="detail-photo" src="https://www.helpanimals.be/files/plugins/helpanimals/29840/29840_1.jpg" alt="Syam, Siamois"></figure>
+            <section class="description-slot" aria-labelledby="description-syam">
+                <div class="detail-source">
+                    <span>Source : Help Animals</span>
+                    <a href="https://www.helpanimals.be/adopter-un-animal/animaux-a-adopter.htm?lng=fr" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site de Help Animals">
+                        <img src="../style/pics/logoHelp.png" alt="Logo Help Animals">
+                    </a>
+                </div><h2 id="description-syam">Description</h2><p>Syam est un chat Siamois mâle de 6 ans. Sociable et bavard, il aime être impliqué dans la vie familiale et recevoir l'attention de ses proches.</p></section>
+        </section>
+        <section class="detail-content" id="shakti">
+            <div class="detail-heading"><h1>Shakti</h1><p>Chat</p></div>
+            <figure class="detail-image-card"><img class="detail-photo" src="https://www.helpanimals.be/files/plugins/helpanimals/29264/29264_1.jpg" alt="Shakti, chatte européenne"></figure>
+            <section class="description-slot" aria-labelledby="description-shakti">
+                <div class="detail-source">
+                    <span>Source : Help Animals</span>
+                    <a href="https://www.helpanimals.be/adopter-un-animal/animaux-a-adopter.htm?lng=fr" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site de Help Animals">
+                        <img src="../style/pics/logoHelp.png" alt="Logo Help Animals">
+                    </a>
+                </div><h2 id="description-shakti">Description</h2><p>Shakti est une chatte européenne de 14 ans. Elle cherche une maison tranquille où elle pourra profiter de son repos et de ses moments de tendresse.</p></section>
+        </section>
+        <section class="detail-content" id="galopine">
+            <div class="detail-heading"><h1>Galopine</h1><p>Chat</p></div>
+            <figure class="detail-image-card"><img class="detail-photo" src="https://www.helpanimals.be/files/plugins/helpanimals/29592/29592_1.jpg" alt="Galopine, chatte européenne"></figure>
+            <section class="description-slot" aria-labelledby="description-galopine">
+                <div class="detail-source">
+                    <span>Source : Help Animals</span>
+                    <a href="https://www.helpanimals.be/adopter-un-animal/animaux-a-adopter.htm?lng=fr" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site de Help Animals">
+                        <img src="../style/pics/logoHelp.png" alt="Logo Help Animals">
+                    </a>
+                </div><h2 id="description-galopine">Description</h2><p>Galopine est une chatte européenne de 5 ans. Elle aime les endroits douillets, les jeux calmes et les familles patientes.</p></section>
+        </section>
+        <section class="detail-content" id="drago">
+            <div class="detail-heading"><h1>Drago</h1><p>Chien</p></div>
+            <figure class="detail-image-card"><img class="detail-photo" src="https://www.helpanimals.be/files/plugins/helpanimals/28954/28954_1.jpg" alt="Drago, croisé Akita"></figure>
+            <section class="description-slot" aria-labelledby="description-drago">
+                <div class="detail-source">
+                    <span>Source : Help Animals</span>
+                    <a href="https://www.helpanimals.be/adopter-un-animal/animaux-a-adopter.htm?lng=fr" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site de Help Animals">
+                        <img src="../style/pics/logoHelp.png" alt="Logo Help Animals">
+                    </a>
+                </div><h2 id="description-drago">Description</h2><p>Drago est un chien croisé Akita mâle de 3 ans. Protecteur et attachant, il cherche une famille attentive qui pourra lui offrir une routine stable.</p></section>
+        </section>
+        <section class="detail-content" id="moka">
+            <div class="detail-heading"><h1>Moka</h1><p>Lapin</p></div>
+            <figure class="detail-image-card"><img class="detail-photo" src="https://www.helpanimals.be/files/plugins/helpanimals/29508/29508_1.jpg" alt="Moka, lapin domestique"></figure>
+            <section class="description-slot" aria-labelledby="description-moka">
+                <div class="detail-source">
+                    <span>Source : Help Animals</span>
+                    <a href="https://www.helpanimals.be/adopter-un-animal/animaux-a-adopter.htm?lng=fr" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site de Help Animals">
+                        <img src="../style/pics/logoHelp.png" alt="Logo Help Animals">
+                    </a>
+                </div><h2 id="description-moka">Description</h2><p>Moka est une lapine domestique de 2 ans. Curieuse et sensible, elle recherche un foyer calme avec un espace sûr pour sauter et explorer.</p></section>
+        </section>
+        <section class="detail-content" id="bucky">
+            <div class="detail-heading"><h1>Bucky</h1><p>Chien</p></div>
+            <figure class="detail-image-card"><img class="detail-photo" src="https://www.helpanimals.be/files/plugins/helpanimals/29838/29838_1.jpg" alt="Bucky, croisé Jack Russell Terrier Teckel"></figure>
+            <section class="description-slot" aria-labelledby="description-bucky">
+                <div class="detail-source">
+                    <span>Source : Help Animals</span>
+                    <a href="https://www.helpanimals.be/adopter-un-animal/animaux-a-adopter.htm?lng=fr" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site de Help Animals">
+                        <img src="../style/pics/logoHelp.png" alt="Logo Help Animals">
+                    </a>
+                </div><h2 id="description-bucky">Description</h2><p>Bucky est un chien croisé Jack Russell Terrier Teckel de 5 ans. Actif et malin, il apprécie les promenades, les jeux et une famille prête à continuer son apprentissage.</p></section>
+        </section>
+        <section class="detail-content" id="molly">
+            <div class="detail-heading"><h1>Molly</h1><p>Chat</p></div>
+            <figure class="detail-image-card"><img class="detail-photo" src="https://www.helpanimals.be/files/plugins/helpanimals/29745/29745_1.jpg" alt="Molly, chatte européenne"></figure>
+            <section class="description-slot" aria-labelledby="description-molly">
+                <div class="detail-source">
+                    <span>Source : Help Animals</span>
+                    <a href="https://www.helpanimals.be/adopter-un-animal/animaux-a-adopter.htm?lng=fr" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site de Help Animals">
+                        <img src="../style/pics/logoHelp.png" alt="Logo Help Animals">
+                    </a>
+                </div><h2 id="description-molly">Description</h2><p>Molly est une chatte européenne de 4 ans. Elle aime les foyers où elle pourra observer, jouer et profiter tranquillement de la compagnie de ses humains.</p></section>
+        </section>
+        <section class="detail-content" id="elaia">
+            <div class="detail-heading"><h1>Elaia</h1><p>Chat</p></div>
+            <figure class="detail-image-card"><img class="detail-photo" src="https://www.helpanimals.be/files/plugins/helpanimals/28508/28508_1.jpg" alt="Elaia, chatonne européenne"></figure>
+            <section class="description-slot" aria-labelledby="description-elaia">
+                <div class="detail-source">
+                    <span>Source : Help Animals</span>
+                    <a href="https://www.helpanimals.be/adopter-un-animal/animaux-a-adopter.htm?lng=fr" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site de Help Animals">
+                        <img src="../style/pics/logoHelp.png" alt="Logo Help Animals">
+                    </a>
+                </div><h2 id="description-elaia">Description</h2><p>Elaia est une chatonne européenne de 1 an. Elle est vive et affectueuse, et recherche une famille qui lui donnera des jeux, une routine douce et beaucoup d'attention.</p></section>
+        </section>
+        <section class="detail-content" id="flamme">
+            <div class="detail-heading"><h1>Flamme</h1><p>Chat</p></div>
+            <figure class="detail-image-card"><img class="detail-photo" src="https://www.helpanimals.be/files/plugins/helpanimals/29695/29695_1.jpg" alt="Flamme, chat européen"></figure>
+            <section class="description-slot" aria-labelledby="description-flamme">
+                <div class="detail-source">
+                    <span>Source : Help Animals</span>
+                    <a href="https://www.helpanimals.be/adopter-un-animal/animaux-a-adopter.htm?lng=fr" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site de Help Animals">
+                        <img src="../style/pics/logoHelp.png" alt="Logo Help Animals">
+                    </a>
+                </div><h2 id="description-flamme">Description</h2><p>Flamme est un chat européen mâle de 7 mois. Curieux et joueur, il aime découvrir son environnement et apprendre à faire confiance à sa nouvelle famille.</p></section>
+        </section>
+        <section class="detail-content" id="juliette">
+            <div class="detail-heading"><h1>Juliette</h1><p>Chat</p></div>
+            <figure class="detail-image-card"><img class="detail-photo" src="https://www.helpanimals.be/files/plugins/helpanimals/29596/29596_1.jpg" alt="Juliette, chatte européenne"></figure>
+            <section class="description-slot" aria-labelledby="description-juliette">
+                <div class="detail-source">
+                    <span>Source : Help Animals</span>
+                    <a href="https://www.helpanimals.be/adopter-un-animal/animaux-a-adopter.htm?lng=fr" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site de Help Animals">
+                        <img src="../style/pics/logoHelp.png" alt="Logo Help Animals">
+                    </a>
+                </div><h2 id="description-juliette">Description</h2><p>Juliette est une chatte européenne de 1 an. Elle recherche un foyer rassurant où elle pourra jouer, explorer et se blottir auprès de sa famille.</p></section>
+        </section>
+    </main>
+    <nav class="navbar bottom-navbar" aria-label="Footer navigation">
+        <p>Merci d'avoir visité notre site. Nous espérons que vous nous aiderez à trouver un foyer pour ces adorables animaux ! 💕❤️💖💕❤️💖💕❤️</p>
+    </nav>
+</body>
+</html>
