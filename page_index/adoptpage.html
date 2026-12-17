@@ -18,16 +18,19 @@
             margin: 0;
             display: flex;
             flex-direction: column;
-            background: #F2D0A9;
-            color: #4a2632;
+            background: var(--fond);
+            color: var(--texte);
             font-family: "Baumans", sans-serif;
         }
         /* Definit la disposition et les couleurs generales de la page. */
 
         :root {
-            --main_backg_color: #F2D0A9;
-            --border_color: #D88C9A;
-            --detail_color: #8E7DBE;
+            --fond: #F2D0A9;
+            --carte: #F1E3D3;
+            --rose: #D88C9A;
+            --violet: #8E7DBE;
+            --blue: #99C1B9;
+            --texte: rgb(121, 94, 94);
         }
         /* Definit les couleurs utiliser par la navigation. */
 
@@ -43,8 +46,8 @@
             padding: 0;
             align-items: center;
             justify-content: center;
-            background-color: #99C1B9;
-            border-bottom: 0.5vh solid #D88C9A;
+            background-color: var(--blue);
+            border-bottom: 0.5vh solid var(--rose);
             animation: shrink_header linear both;
             animation-timeline: scroll(root block);
             animation-range: 0px 120px;
@@ -106,8 +109,8 @@
             margin-left: 1vw;
             padding: 0.5vh 1vw 0.25vh;
             border: 0;
-            background-color: #99C1B9;
-            color: #623947;
+            background-color: var(--blue);
+            color: var(--texte);
             font-family: "Baumans", sans-serif;
             font-size: 2vh;
             font-weight: 700;
@@ -119,11 +122,11 @@
 
         .redirect_button:hover,
         .redirect_button:focus-visible {
-            border: 2px inset #8E7DBE;
+            border: 2px inset var(--violet);
             border-radius: 3vh;
-            background-image: linear-gradient(to left, var(--main_backg_color), var(--border_color), var(--detail_color));
-            box-shadow: 0 0 12px var(--detail_color);
-            color: var(--main_backg_color);
+            background-image: linear-gradient(to left, var(--fond), var(--rose), var(--violet));
+            box-shadow: 0 0 12px var(--violet);
+            color: var(--fond);
             text-decoration: underline;
         }
         /* Met en evidence les liens survoles ou actives au clavier. */
@@ -152,20 +155,20 @@
             width: clamp(200px, calc(200px + 16vw), 360px);
             height: 6vh;
             align-content: center;
-            border: 0.25vh solid #D88C9A;
+            border: 0.25vh solid var(--rose);
             border-radius: 4vh;
-            background-color: #8E7DBE;
+            background-color: var(--violet);
         }
         /* Cree le champ de recherche arrondi. */
 
         #whole_searchbar:hover {
             border-style: outset;
-            box-shadow: 0 0 12px var(--border_color);
+            box-shadow: 0 0 12px var(--rose);
         }
         /* Souligne le champ de recherche au survol. */
 
         #whole_searchbar:focus-within {
-            outline: 2px solid #623947;
+            outline: 2px solid var(--texte);
             outline-offset: 3px;
         }
         /* Signale le champ actif au clavier. */
@@ -182,14 +185,14 @@
             border: 0;
             outline: none;
             background: transparent;
-            color: #F1E3D3;
+            color: var(--carte);
             font-family: "Baumans", sans-serif;
             font-size: clamp(12px, 1.3vw, 16px);
             transform: translateY(-50%);
         }
 
         #searchbarr::placeholder {
-            color: #F1E3D3;
+            color: var(--carte);
             opacity: 0.8;
         }
 
@@ -214,47 +217,6 @@
         /* Reduit la hauteur de la navigation. */
 
         @media (max-width: 1300px) {
-            #left_header {
-                width: 31%;
-                min-width: 0;
-            }
-
-            .imgdiv_header,
-            #header_sitename {
-                min-width: 0;
-            }
-
-            #middle_header {
-                width: 31%;
-                min-width: 0;
-            }
-
-            #whole_searchbar {
-                width: 100%;
-            }
-
-            #right_header {
-                width: 38%;
-                min-width: 0;
-                flex-wrap: wrap;
-                align-content: center;
-                gap: 4px;
-                padding: 0 0.5vw;
-            }
-
-            .redirect_button {
-                height: auto;
-                margin-right: 0.25vw;
-                margin-left: 0.25vw;
-                padding-right: 0.4vw;
-                padding-left: 0.4vw;
-                font-size: clamp(11px, 1.5vw, 16px);
-                line-height: 1.2;
-            }
-        }
-        /* Ajuste les largeurs sur les ecrans moyens. */
-
-        @media (max-width: 760px) {
             .header {
                 height: auto;
                 min-height: 0;
@@ -262,14 +224,19 @@
                 justify-content: space-between;
                 gap: 8px;
                 padding: 8px 12px;
-                border-bottom-width: 3px;
                 animation: none;
             }
 
             #left_header {
-                width: 40%;
+                width: 30%;
+                min-width: 0;
                 height: 44px;
-                flex: 1 1 40%;
+                flex: 0 1 30%;
+            }
+
+            .imgdiv_header,
+            #header_sitename {
+                min-width: 0;
             }
 
             .imgdiv_header {
@@ -285,7 +252,9 @@
             #middle_header {
                 order: 3;
                 width: 100%;
+                min-width: 0;
                 height: 38px;
+                flex: 1 1 100%;
             }
 
             #whole_searchbar {
@@ -305,10 +274,11 @@
             }
 
             #right_header {
-                width: 60%;
-                flex: 1 1 55%;
+                width: auto;
+                min-width: 0;
+                flex: 1 1 65%;
                 flex-wrap: wrap;
-                justify-content: flex-end;
+                align-content: center;
                 gap: 4px;
                 margin-left: 0;
                 padding: 0;
@@ -318,6 +288,28 @@
                 height: auto;
                 margin: 0;
                 padding: clamp(4px, 1.2vw, 8px);
+                font-size: clamp(11px, 1.5vw, 16px);
+                line-height: 1.2;
+            }
+        }
+        /* Ajuste les largeurs sur les ecrans moyens. */
+
+        @media (max-width: 760px) {
+            .header {
+                border-bottom-width: 3px;
+            }
+
+            #left_header {
+                width: 40%;
+                flex: 1 1 40%;
+            }
+
+            #right_header {
+                width: 60%;
+                flex: 1 1 55%;
+            }
+
+            .redirect_button {
                 font-size: clamp(10px, 3vw, 13px);
             }
         }
@@ -331,7 +323,7 @@
             min-height: 120px;
             padding: 12px clamp(16px, 4vw, 64px);
             gap: clamp(12px, 2vw, 28px);
-            background-color: #99C1B9;
+            background-color: var(--blue);
             color: #fff;
             box-shadow: 0 4px 14px rgb(46 28 24 / 18%);
         }
@@ -349,7 +341,7 @@
         .navlinks a {
             padding: 10px 18px;
             border-radius: 999px;
-            background-color: #8e7dbe;
+            background-color: var(--violet);
             color: inherit;
             font-size: 1rem;
             font-weight: 700;
@@ -380,11 +372,6 @@
         }
         /* Regle l espace et le positionnement de la zone principale. */
 
-        .petcatalog {
-            border-left: 0.5vh solid #D88C9A;
-            border-right: 0.5vh solid #D88C9A;
-        }
-
         .bottomnavbar {
             display: flex;
             align-items: center;
@@ -393,8 +380,8 @@
             min-height: 16vh;
             margin-top: auto;
             padding: 18px 5%;
-            background-color: #D88C9A;
-            color: #F2D0A9;
+            background-color: var(--blue);
+            color: var(--fond);
             text-align: center;
         }
         /* Dimensionne la barre de bas de page. */
@@ -635,7 +622,7 @@
             width: min(720px, 100%);
             margin: 0 auto;
             padding: 20px clamp(16px, 4vw, 32px);
-            border: 2px solid #D88C9A;
+            border: 2px solid var(--rose);
             border-radius: 24px;
             background: rgb(241 227 211 / 94%);
             box-shadow: 0 4px 14px rgb(46 28 24 / 14%);
@@ -645,7 +632,7 @@
 
         .petfilters h2 {
             margin: 0 0 16px;
-            color: #4a2632;
+            color: var(--texte);
             font-size: 1.25rem;
         }
         /* Met en forme le titre des filtres. */
@@ -677,7 +664,7 @@
         .filtergroup legend {
             width: 100%;
             margin-bottom: 4px;
-            color: #4a2632;
+            color: var(--texte);
             font-weight: 700;
         }
         /* Met en forme le titre de chaque groupe de filtres. */
@@ -688,10 +675,10 @@
             align-items: center;
             gap: 6px;
             padding: 7px 11px;
-            border: 1px solid #D88C9A;
+            border: 1px solid var(--rose);
             border-radius: 999px;
-            background: #fff;
-            color: #4a2632;
+            background: var(--carte);
+            color: var(--texte);
             cursor: pointer;
         }
         /* Met en forme les options et le bouton Tous. */
@@ -712,9 +699,9 @@
             flex: 0 0 16px;
             width: 16px;
             height: 16px;
-            border: 1px solid #D88C9A;
+            border: 1px solid var(--rose);
             border-radius: 3px;
-            background: #fff;
+            background: var(--carte);
             content: "";
         }
         /* Dessine la case du bouton Tous. */
@@ -737,12 +724,12 @@
             width: 16px;
             height: 16px;
             margin: 0;
-            accent-color: #8e7dbe;
+            accent-color: var(--violet);
         }
         /* Dimensionne et colore les controles de filtre. */
 
         .filtergroup label:focus-within {
-            outline: 2px solid #8e7dbe;
+            outline: 2px solid var(--violet);
             outline-offset: 2px;
         }
         /* Rend visible le focus clavier sur les filtres. */
@@ -761,7 +748,7 @@
         /* Dimensionne les icones des ANIMAUX */
 
         .filtergroup label:has(input:checked) {
-            border-color: #8e7dbe;
+            border-color: var(--violet);
             background: #f0ebfb;
             box-shadow: 0 0 0 2px rgb(142 125 190 / 22%);
         }
@@ -769,7 +756,7 @@
 
         .speciesfilter:not(:has(.speciesinput:checked)) .speciesall,
         .speciesfilter:has(#speciescat:checked):has(#speciesbunny:checked):has(#speciesdog:checked) .speciesall {
-            border-color: #8e7dbe;
+            border-color: var(--violet);
             background: #f0ebfb;
             box-shadow: 0 0 0 2px rgb(142 125 190 / 22%);
         }
@@ -777,8 +764,8 @@
 
         .speciesfilter:not(:has(.speciesinput:checked)) .speciesall::before,
         .speciesfilter:has(#speciescat:checked):has(#speciesbunny:checked):has(#speciesdog:checked) .speciesall::before {
-            border-color: #8e7dbe;
-            background: #8e7dbe;
+            border-color: var(--violet);
+            background: var(--violet);
         }
         /* Reunit les choix de filtres par espece. */
 
@@ -839,10 +826,10 @@
             justify-content: center;
             min-width: 46px;
             height: 46px;
-            border: 2px solid #D88C9A;
+            border: 2px solid var(--rose);
             border-radius: 999px;
-            background: #fff;
-            color: #4a2632;
+            background: var(--carte);
+            color: var(--texte);
             font-weight: 700;
             text-decoration: none;
         }
@@ -854,7 +841,7 @@
         .petcatalog:has(#page1:target) .catalogpagination a[href="#page1"],
         .petcatalog:has(#page2:target) .catalogpagination a[href="#page2"],
         .petcatalog:not(:has(.catalogpage:target)) .catalogpagination a[href="#page1"] {
-            background: #8e7dbe;
+            background: var(--violet);
             color: #fff;
         }
         /* Affiche la deuxieme page quand elle est selectionnee. */
@@ -884,7 +871,7 @@
         /* Rend la photo de chaque animal cliquable. */
 
         .petimagelink:focus-visible {
-            outline: 3px solid #8e7dbe;
+            outline: 3px solid var(--violet);
             outline-offset: 4px;
         }
         /* Rend visible le focus clavier sur les photos. */
@@ -899,7 +886,7 @@
             margin: -4px auto 0;
             padding: 2px 10px;
             border-radius: 18px;
-            background: #8e7dbe;
+            background: var(--violet);
             color: #fff;
             font-size: clamp(1.05rem, 2vw, 1.25rem);
             font-weight: 700;
@@ -1104,6 +1091,7 @@
             <a class="redirect_button" href="homepage.html">Accueil<img class="navpaw" src="../style/logos/Paw.png" alt=""></a>
             <a class="redirect_button" href="#page1">Animaux<img class="navpaw" src="../style/logos/Paw.png" alt=""></a>
             <a class="redirect_button" href="benev.html">Bénévolat<img class="navpaw" src="../style/logos/Paw.png" alt=""></a>
+            <a class="redirect_button" href="contact.html">Contact<img class="navpaw" src="../style/logos/Paw.png" alt=""></a>
             <a class="redirect_button" href="Success.html">Success Stories<img class="navpaw" src="../style/logos/Paw.png" alt=""></a>
         </nav>
     </header> <!-- Navigation: logo, recherche et liens principaux. -->
