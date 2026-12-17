@@ -145,33 +145,10 @@
 
 </footer>
 
-<div id="kitty-video-popup" class="kitty-video-dialog" popover="auto" aria-label="Vidéo surprise du chat">
-  <button class="kitty-video-backdrop" type="button" popovertarget="kitty-video-popup" popovertargetaction="hide" aria-label="Fermer la vidéo"></button>
-  <div class="kitty-video-content">
-    <button class="kitty-video-close" type="button" popovertarget="kitty-video-popup" popovertargetaction="hide" aria-label="Fermer la vidéo">&times;</button>
-    <video controls playsinline preload="none">
-      <source src="../style/Video/kittyvideoo.mp4" type="video/mp4">
-      Votre navigateur ne peut pas lire cette vidéo.
-    </video>
-    <p>BRAVO TU L'AS TROUVER!!!!.</p>
-  </div>
-</div>
-
-<script>
-  const kittyVideo = document.querySelector("#kitty-video-popup video");
-  document.querySelector(".paw-two-trigger").addEventListener("click", () => {
-    kittyVideo.play().catch((error) => {
-      console.error("Unable to play the easter egg video:", error);
-    });
-  });
-
-  document.getElementById("kitty-video-popup").addEventListener("toggle", (event) => {
-    if (event.newState === "closed") {
-      kittyVideo.pause();
-    }
-  });
-</script>
- 
+<video id="kitty-video-popup" class="kitty-video-dialog" popover="auto" controls playsinline preload="none" aria-label="Vid&eacute;o surprise du chat">
+  <source src="../style/Video/kittyvideoo.mp4" type="video/mp4">
+  Votre navigateur ne peut pas lire cette vid&eacute;o.
+</video>
 </body>
 </html>
  
