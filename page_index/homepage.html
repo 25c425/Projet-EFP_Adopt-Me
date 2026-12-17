@@ -1,35 +1,455 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="../style/header.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Baumans&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../style/herostory_style.css">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Adopt Me! - Page d'accueil</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Adopt Me! - Page d'accueil</title>
+    <style>
+        :root {
+            --main_backg_color: #F2D0A9;
+            --second_backg_color: #F1E3D3;
+            --border_color: #D88C9A;
+            --detail_color: #8E7DBE;
+            --header_backg_color: #99C1B9;
+            --text_color: #795E5E;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            padding: 0;
+            margin: 0;
+            background-color: var(--main_backg_color);
+            font-family: "Quicksand", sans-serif;
+        }
+
+        .header {
+            display: flex;
+            position: sticky;
+            top: 0;
+            left: 0;
+            z-index: 20;
+            width: 100%;
+            height: 16vh;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--header_backg_color);
+            border-bottom: 0.5vh solid var(--border_color);
+            animation: shrink_header linear both;
+            animation-timeline: scroll(root block);
+            animation-range: 0px 120px;
+        }
+
+        #left_header {
+            display: flex;
+            width: 35%;
+            min-width: 420px;
+            height: 100%;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .imgdiv_header {
+            display: flex;
+            height: 100%;
+            min-width: 140px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #header_sitename {
+            display: block;
+            width: auto;
+            height: 75%;
+            min-width: 0;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+        #middle_header {
+            display: flex;
+            width: 25%;
+            min-width: 360px;
+            align-items: center;
+        }
+
+        #right_header {
+            display: flex;
+            width: clamp(250px, 35%, 600px);
+            margin-left: auto;
+            padding-right: 2vw;
+            padding-left: 1vw;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .redirect_button {
+            position: relative;
+            height: 4vh;
+            margin-right: 1vw;
+            margin-left: 1vw;
+            padding: 0.5vh 1vw 0.25vh;
+            border: 0;
+            background-color: var(--header_backg_color);
+            color: var(--text_color);
+            font-family: "Baumans", sans-serif;
+            font-size: 2vh;
+            font-weight: 700;
+            text-align: center;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .redirect_button:hover,
+        .redirect_button:focus-visible {
+            border: 2px inset var(--detail_color);
+            border-radius: 3vh;
+            background-image: linear-gradient(to left, var(--main_backg_color), var(--border_color), var(--detail_color));
+            box-shadow: 0 0 12px var(--detail_color);
+            color: var(--main_backg_color);
+            text-decoration: underline;
+        }
+
+        .navpaw {
+            position: absolute;
+            top: -1vh;
+            right: -8px;
+            z-index: 3;
+            display: none;
+            width: 3vw;
+            height: 3vh;
+            object-fit: cover;
+            pointer-events: none;
+        }
+
+        .redirect_button:hover .navpaw,
+        .redirect_button:focus-visible .navpaw {
+            display: block;
+        }
+
+        #whole_searchbar {
+            position: relative;
+            width: clamp(200px, calc(200px + 16vw), 360px);
+            height: 6vh;
+            align-content: center;
+            border: 0.25vh solid var(--border_color);
+            border-radius: 4vh;
+            background-color: var(--detail_color);
+        }
+
+        #whole_searchbar:hover {
+            border-style: outset;
+            box-shadow: 0 0 12px var(--border_color);
+        }
+
+        #whole_searchbar:focus-within {
+            outline: 2px solid var(--text_color);
+            outline-offset: 3px;
+        }
+
+        #searchbarr {
+            position: absolute;
+            top: 50%;
+            left: 12px;
+            right: 48px;
+            z-index: 2;
+            width: auto;
+            height: calc(100% - 4px);
+            padding: 0;
+            border: 0;
+            outline: none;
+            background: transparent;
+            color: var(--second_backg_color);
+            font-family: "Baumans", sans-serif;
+            font-size: clamp(12px, 1.3vw, 16px);
+            transform: translateY(-50%);
+        }
+
+        #searchbarr::placeholder {
+            color: var(--second_backg_color);
+            opacity: 0.8;
+        }
+
+        #search_icon {
+            position: absolute;
+            top: 50%;
+            right: 12px;
+            z-index: 3;
+            width: 28px;
+            height: 28px;
+            object-fit: contain;
+            opacity: 0.8;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        @keyframes shrink_header {
+            to {
+                height: 8vh;
+            }
+        }
+
+        @media (max-width: 1300px) {
+            .header {
+                height: auto;
+                min-height: 0;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                gap: 8px;
+                padding: 8px 12px;
+                animation: none;
+            }
+
+            #left_header {
+                width: 30%;
+                min-width: 0;
+                height: 44px;
+                flex: 0 1 30%;
+            }
+
+            .imgdiv_header,
+            #header_sitename {
+                min-width: 0;
+            }
+
+            .imgdiv_header {
+                height: 100%;
+                animation: none;
+            }
+
+            #header_sitename {
+                width: auto;
+                height: 100%;
+            }
+
+            #middle_header {
+                order: 3;
+                width: 100%;
+                min-width: 0;
+                height: 38px;
+                flex: 1 1 100%;
+            }
+
+            #whole_searchbar {
+                width: 100%;
+                height: 38px;
+            }
+
+            #searchbarr {
+                right: 48px;
+                font-size: 14px;
+            }
+
+            #search_icon {
+                right: 12px;
+                width: 24px;
+                height: 24px;
+            }
+
+            #right_header {
+                width: auto;
+                min-width: 0;
+                flex: 1 1 65%;
+                flex-wrap: wrap;
+                align-content: center;
+                gap: 4px;
+                margin-left: 0;
+                padding: 0;
+            }
+
+            .redirect_button {
+                height: auto;
+                margin: 0;
+                padding: clamp(4px, 1.2vw, 8px);
+                font-size: clamp(11px, 1.5vw, 16px);
+                line-height: 1.2;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .header {
+                border-bottom-width: 3px;
+            }
+
+            #left_header {
+                width: 40%;
+                flex: 1 1 40%;
+            }
+
+            #right_header {
+                width: 60%;
+                flex: 1 1 55%;
+            }
+
+            .redirect_button {
+                font-size: clamp(10px, 3vw, 13px);
+            }
+        }
+
+        #about_us {
+            display: flex;
+            position: relative;
+            align-items: flex-start;
+            width: 100%;
+            min-height: 120vh;
+            border: 0.5vh solid var(--border_color);
+            background-image: linear-gradient(to right, var(--main_backg_color), var(--second_backg_color), transparent),
+                url("../style/pics/homepage_background_bubba.jpg");
+            background-repeat: no-repeat;
+            background-position: center, center;
+            background-size: cover;
+        }
+
+        .paragraph {
+            position: relative;
+            width: clamp(300px, calc(30% - 2vw), 50%);
+            max-width: 32rem;
+            min-height: 12rem;
+            height: auto;
+            margin: clamp(16px, 2vh, 32px) 0 0 clamp(16px, 1vw, 32px);
+            padding: clamp(16px, 2vw, 28px);
+            border: 0.5vh solid var(--border_color);
+            border-style: none;
+            border-radius: 1vh;
+            background-color: rgb(241 227 211 / 72%);
+            color: var(--text_color);
+            text-align: left;
+            backdrop-filter: blur(4px);
+        }
+
+        .subtitle {
+            position: relative;
+        }
+
+        .subtitle::before {
+            visibility: hidden;
+            top: 3.5vh;
+        }
+
+        .paragraph:hover {
+            background-color: var(--second_backg_color);
+            opacity: 1;
+        }
+
+        .paragraph:hover > .subtitle::before {
+            position: absolute;
+            visibility: visible;
+            width: 75%;
+            height: 1vh;
+            border-radius: 0.5vh;
+            background-image: linear-gradient(to left, var(--detail_color), var(--border_color), var(--header_backg_color));
+            content: "";
+        }
+
+        .about_us_button {
+            position: relative;
+            padding: 1vh 1vw;
+            border: 1px solid var(--detail_color);
+            border-radius: 3vh;
+            background-color: var(--main_backg_color);
+            color: var(--detail_color);
+            font: inherit;
+        }
+
+        .about_us_button:hover {
+            background-image: linear-gradient(to left, var(--detail_color), var(--border_color), var(--main_backg_color));
+            color: var(--text_color);
+        }
+
+        .about_us_button:hover::after {
+            position: absolute;
+            top: -1vh;
+            z-index: 3;
+            width: 3vw;
+            height: 3vh;
+            margin: 0;
+            padding: 0;
+            background-image: url("../style/logos/Paw.png");
+            background-repeat: no-repeat;
+            background-size: cover;
+            content: "";
+        }
+
+        #bottom_of_homepage {
+            display: grid;
+            place-items: center;
+            width: 100%;
+            min-height: clamp(4rem, 16vh, 8rem);
+            padding: 1rem;
+            background-color: var(--border_color);
+            color: var(--main_backg_color);
+            text-align: center;
+        }
+
+        @media (max-width: 760px) {
+            #about_us {
+                height: auto;
+                min-height: 80vh;
+                min-height: 80svh;
+                padding: clamp(16px, 5vw, 32px);
+                justify-content: center;
+                background-position: center, 60% center;
+            }
+
+            .paragraph {
+                width: 100%;
+                max-width: 34rem;
+                min-height: 0;
+                margin: 0;
+                padding: clamp(16px, 5vw, 24px);
+            }
+
+            .subtitle {
+                font-size: clamp(1.25rem, 5vw, 2rem);
+            }
+
+            .about_us_button {
+                max-width: 100%;
+                padding: 0.75rem 1rem;
+            }
+        }
+
+        @media (max-width: 380px) {
+            #about_us {
+                padding: 12px;
+                background-position: center, 64% center;
+            }
+        }
+
+        a {
+            text-decoration: none;
+        }
+    </style>
 </head>
 <body>
-    <div class="header">
+    <header class="header">
         <div id="left_header">
-            <div class="imgdiv_header">
-            <img id="header_sitename" src="../style/logos/Adopt Me! Final.png">
-            </div>
+            <a class="imgdiv_header" href="homepage.html" aria-label="Retour a l accueil">
+                <img id="header_sitename" src="../style/logos/Adopt Me! Final.png" alt="Adopt Me!">
+            </a>
         </div>
         <div id="middle_header">
-            <div id="whole_searchbar">
-            <input id="searchbarr" type="searchbar" placeholder="Recherchez votre meilleur ami !">
-            <img id="search_icon"src="../style/icons/loupe.png">
+            <div id="whole_searchbar" role="search">
+                <input id="searchbarr" type="search" aria-label="Rechercher un animal" placeholder="Recherchez un animal">
+                <img id="search_icon" src="../style/icons/loupe.png" alt="">
             </div>
         </div>
-        <div id="right_header">
-            <a class="redirect_button" href="sources.html"> Sources </a>
-            <a class="redirect_button" href="benev.html"> Bénévolat </a>
-            <a class="redirect_button" href="contact.html"> Contact </a>
-            <a class="redirect_button" href="Success.html"> Success Stories </a>
-        </div>
-    </div>
+        <nav id="right_header" aria-label="Navigation principale">
+            <a class="redirect_button" href="homepage.html">Accueil<img class="navpaw" src="../style/logos/Paw.png" alt=""></a>
+            <a class="redirect_button" href="adoptpage.html#page1">Animaux<img class="navpaw" src="../style/logos/Paw.png" alt=""></a>
+            <a class="redirect_button" href="benev.html">Bénévolat<img class="navpaw" src="../style/logos/Paw.png" alt=""></a>
+            <a class="redirect_button" href="contact.html">Contact<img class="navpaw" src="../style/logos/Paw.png" alt=""></a>
+            <a class="redirect_button" href="Success.html">Success Stories<img class="navpaw" src="../style/logos/Paw.png" alt=""></a>
+        </nav>
+    </header>
     <div id="about_us">
         <div class="paragraph">
         <h2 class="subtitle"> Qu'est ce qu'Adopt Me ? </h2>
