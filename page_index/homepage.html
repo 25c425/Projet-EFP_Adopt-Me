@@ -1,35 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="../style/header.css">
+    <link rel="stylesheet" href="../style/homepage_header.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Baumans&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../style/herostory_style.css">
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Adopt Me! - Page d'accueil</title>
 </head>
 <body>
-    <div class="header">
+    <header class="header">
         <div id="left_header">
-            <div class="imgdiv_header">
-            <img id="header_sitename" src="../style/logos/Adopt Me! Final.png">
-            </div>
+            <a class="imgdiv_header" href="homepage.html" aria-label="Retour a l accueil">
+                <img id="header_sitename" src="../style/logos/Adopt Me! Final.png" alt="Adopt Me!">
+            </a>
         </div>
         <div id="middle_header">
-            <div id="whole_searchbar">
-            <input id="searchbarr" type="searchbar" placeholder="Recherchez votre meilleur ami !">
-            <img id="search_icon"src="../style/icons/loupe.png">
+            <div id="whole_searchbar" role="search">
+                <input id="searchbarr" type="search" aria-label="Rechercher un animal" placeholder="Recherchez un animal">
+                <img id="search_icon" src="../style/icons/loupe.png" alt="">
             </div>
         </div>
-        <div id="right_header">
-            <a class="redirect_button" href="sources.html"> Sources </a>
-            <a class="redirect_button" href="benev.html"> Bénévolat </a>
-            <a class="redirect_button" href="contact.html"> Contact </a>
-            <a class="redirect_button" href="Success.html"> Success Stories </a>
-        </div>
-    </div>
+        <nav id="right_header" aria-label="Navigation principale">
+            <a class="redirect_button" href="homepage.html">Accueil<img class="navpaw" src="../style/logos/Paw.png" alt=""></a>
+            <a class="redirect_button" href="adoptpage.html#page1">Animaux<img class="navpaw" src="../style/logos/Paw.png" alt=""></a>
+            <a class="redirect_button" href="benev.html">Bénévolat<img class="navpaw" src="../style/logos/Paw.png" alt=""></a>
+            <a class="redirect_button" href="contact.html">Contact<img class="navpaw" src="../style/logos/Paw.png" alt=""></a>
+            <a class="redirect_button" href="Success.html">Success Stories<img class="navpaw" src="../style/logos/Paw.png" alt=""></a>
+        </nav>
+    </header>
     <div id="about_us">
         <div class="paragraph">
         <h2 class="subtitle"> Qu'est ce qu'Adopt Me ? </h2>
